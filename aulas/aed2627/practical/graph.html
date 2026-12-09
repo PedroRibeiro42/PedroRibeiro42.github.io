@@ -1,0 +1,136 @@
+<!-- HTML generated using hilite.me --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%"><span style="color: #888888">// -------------------------------------------------------------</span>
+<span style="color: #888888">// Algorithms and Data Structures 2026/2027 - LEIC (FCUP/FEUP)</span>
+<span style="color: #888888">// http://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/</span>
+<span style="color: #888888">// -------------------------------------------------------------</span>
+<span style="color: #888888">// A simple lightweight graph class</span>
+<span style="color: #888888">// Last update: 18/11/2026</span>
+<span style="color: #888888">// -------------------------------------------------------------</span>
+
+<span style="color: #557799">#ifndef GRAPH_H</span>
+<span style="color: #557799">#define GRAPH_H</span>
+
+<span style="color: #557799">#include</span> <span style="color: #888888">&lt;iostream&gt;</span><span style="color: #557799"></span>
+<span style="color: #557799">#include</span> <span style="color: #888888">&lt;string&gt;</span><span style="color: #557799"></span>
+<span style="color: #557799">#include</span> <span style="color: #888888">&lt;vector&gt;</span><span style="color: #557799"></span>
+<span style="color: #557799">#include</span> <span style="color: #888888">&lt;list&gt;</span><span style="color: #557799"></span>
+<span style="color: #557799">#include</span> <span style="color: #888888">&lt;queue&gt;</span><span style="color: #557799"></span>
+
+<span style="color: #008800; font-weight: bold">class</span> <span style="color: #BB0066; font-weight: bold">Graph</span> {
+  <span style="color: #008800; font-weight: bold">struct</span> Edge {
+    <span style="color: #333399; font-weight: bold">int</span> dest;   <span style="color: #888888">// Destination node</span>
+    <span style="color: #333399; font-weight: bold">int</span> weight; <span style="color: #888888">// An integer weight</span>
+  };
+
+  <span style="color: #008800; font-weight: bold">struct</span> Node {
+    std<span style="color: #333333">::</span>list<span style="color: #333333">&lt;</span>Edge<span style="color: #333333">&gt;</span> adj; <span style="color: #888888">// The list of outgoing edges (to adjacent nodes)</span>
+    <span style="color: #333399; font-weight: bold">bool</span> visited;        <span style="color: #888888">// Has the node been visited in a graph traversal?</span>
+  };
+
+  <span style="color: #333399; font-weight: bold">int</span> n;                   <span style="color: #888888">// Graph size (vertices are numbered from 1 to n)</span>
+  <span style="color: #333399; font-weight: bold">bool</span> hasDir;             <span style="color: #888888">// false: undirected; true: directed</span>
+  std<span style="color: #333333">::</span>vector<span style="color: #333333">&lt;</span>Node<span style="color: #333333">&gt;</span> nodes; <span style="color: #888888">// The list of nodes being represented</span>
+
+<span style="color: #008800; font-weight: bold">public</span><span style="color: #333333">:</span>
+  <span style="color: #888888">// Constructor: nr nodes and direction (default: undirected)</span>
+  Graph(<span style="color: #333399; font-weight: bold">int</span> num, <span style="color: #333399; font-weight: bold">bool</span> dir <span style="color: #333333">=</span> <span style="color: #007020">false</span>) <span style="color: #333333">:</span> n(num), hasDir(dir), nodes(num <span style="color: #333333">+</span> <span style="color: #0000DD; font-weight: bold">1</span>) {}
+
+  <span style="color: #888888">// Number of nodes</span>
+  <span style="color: #333399; font-weight: bold">int</span> size() <span style="color: #008800; font-weight: bold">const</span> {
+    <span style="color: #008800; font-weight: bold">return</span> n;
+  }
+
+  <span style="color: #888888">// Add edge from source to destination with a certain weight</span>
+  <span style="color: #333399; font-weight: bold">void</span> addEdge(<span style="color: #333399; font-weight: bold">int</span> src, <span style="color: #333399; font-weight: bold">int</span> dest, <span style="color: #333399; font-weight: bold">int</span> weight <span style="color: #333333">=</span> <span style="color: #0000DD; font-weight: bold">1</span>) {
+    <span style="color: #008800; font-weight: bold">if</span> (src <span style="color: #333333">&lt;</span> <span style="color: #0000DD; font-weight: bold">1</span> <span style="color: #333333">||</span> src <span style="color: #333333">&gt;</span> n <span style="color: #333333">||</span> dest <span style="color: #333333">&lt;</span> <span style="color: #0000DD; font-weight: bold">1</span> <span style="color: #333333">||</span> dest <span style="color: #333333">&gt;</span> n) <span style="color: #008800; font-weight: bold">return</span>;
+    nodes[src].adj.push_back({dest, weight});
+    <span style="color: #008800; font-weight: bold">if</span> (<span style="color: #333333">!</span>hasDir) nodes[dest].adj.push_back({src, weight});
+  }
+
+  <span style="color: #888888">// --------------------------------------------------------------</span>
+
+  <span style="color: #888888">// Read a graph in the format:</span>
+  <span style="color: #888888">// nr_nodes directed/undirected weighted/unweighted</span>
+  <span style="color: #888888">// nr_edges</span>
+  <span style="color: #888888">// src_1 dest_1 &lt;weight_1&gt;</span>
+  <span style="color: #888888">// src_2 dest_2 &lt;weight_2&gt;</span>
+  <span style="color: #888888">// ...</span>
+  <span style="color: #888888">// src_n dest_n &lt;weight_n&gt;</span>
+  <span style="color: #008800; font-weight: bold">static</span> Graph <span style="color: #333333">*</span>readGraph() {
+    <span style="color: #333399; font-weight: bold">int</span> n;
+    std<span style="color: #333333">::</span>string sdirection, sweight;
+    std<span style="color: #333333">::</span>cin <span style="color: #333333">&gt;&gt;</span> n <span style="color: #333333">&gt;&gt;</span> sdirection <span style="color: #333333">&gt;&gt;</span> sweight;
+    <span style="color: #333399; font-weight: bold">bool</span> directed <span style="color: #333333">=</span> (sdirection <span style="color: #333333">==</span> <span style="background-color: #fff0f0">&quot;directed&quot;</span>);
+    <span style="color: #333399; font-weight: bold">bool</span> weighted <span style="color: #333333">=</span> (sweight <span style="color: #333333">==</span> <span style="background-color: #fff0f0">&quot;weighted&quot;</span>);
+
+    Graph <span style="color: #333333">*</span>g <span style="color: #333333">=</span> <span style="color: #008800; font-weight: bold">new</span> Graph(n, directed);
+    <span style="color: #333399; font-weight: bold">int</span> e;
+    std<span style="color: #333333">::</span>cin <span style="color: #333333">&gt;&gt;</span> e;
+    <span style="color: #008800; font-weight: bold">for</span> (<span style="color: #333399; font-weight: bold">int</span> i <span style="color: #333333">=</span> <span style="color: #0000DD; font-weight: bold">0</span>; i <span style="color: #333333">&lt;</span> e; i<span style="color: #333333">++</span>) {
+      <span style="color: #333399; font-weight: bold">int</span> u, v, w <span style="color: #333333">=</span> <span style="color: #0000DD; font-weight: bold">1</span>;
+      std<span style="color: #333333">::</span>cin <span style="color: #333333">&gt;&gt;</span> u <span style="color: #333333">&gt;&gt;</span> v;
+      <span style="color: #008800; font-weight: bold">if</span> (weighted) std<span style="color: #333333">::</span>cin <span style="color: #333333">&gt;&gt;</span> w;
+      g<span style="color: #333333">-&gt;</span>addEdge(u, v, w);
+    }
+    <span style="color: #008800; font-weight: bold">return</span> g;
+  }
+
+  <span style="color: #888888">// Mark all nodes as unvisited</span>
+  <span style="color: #333399; font-weight: bold">void</span> clearVisited() {
+    <span style="color: #008800; font-weight: bold">for</span> (<span style="color: #333399; font-weight: bold">int</span> v <span style="color: #333333">=</span> <span style="color: #0000DD; font-weight: bold">1</span>; v <span style="color: #333333">&lt;=</span> n; v<span style="color: #333333">++</span>) nodes[v].visited <span style="color: #333333">=</span> <span style="color: #007020">false</span>;
+  }
+
+  <span style="color: #888888">// --------------------------------------------------------------</span>
+  <span style="color: #888888">// Depth-First Search (DFS): example implementation</span>
+  <span style="color: #888888">// (same pattern as in binary trees: a main method + a recursive helper)</span>
+  <span style="color: #888888">// --------------------------------------------------------------</span>
+  <span style="color: #333399; font-weight: bold">void</span> dfs(<span style="color: #333399; font-weight: bold">int</span> v) {
+    std<span style="color: #333333">::</span>cout <span style="color: #333333">&lt;&lt;</span> <span style="background-color: #fff0f0">&quot;dfs(&quot;</span> <span style="color: #333333">&lt;&lt;</span> v <span style="color: #333333">&lt;&lt;</span> <span style="background-color: #fff0f0">&quot;):&quot;</span>;
+    clearVisited();
+    dfsVisit(v);
+    std<span style="color: #333333">::</span>cout <span style="color: #333333">&lt;&lt;</span> std<span style="color: #333333">::</span>endl;
+  }
+
+  <span style="color: #888888">// Recursive helper: visit v and everything reachable from it</span>
+  <span style="color: #888888">// that was not yet visited (does not clear the visited marks)</span>
+  <span style="color: #333399; font-weight: bold">void</span> dfsVisit(<span style="color: #333399; font-weight: bold">int</span> v) {
+    std<span style="color: #333333">::</span>cout <span style="color: #333333">&lt;&lt;</span> <span style="background-color: #fff0f0">&quot; &quot;</span> <span style="color: #333333">&lt;&lt;</span> v; <span style="color: #888888">// show node order</span>
+    nodes[v].visited <span style="color: #333333">=</span> <span style="color: #007020">true</span>;
+    <span style="color: #008800; font-weight: bold">for</span> (<span style="color: #008800; font-weight: bold">const</span> Edge <span style="color: #333333">&amp;</span><span style="color: #997700; font-weight: bold">e</span> : nodes[v].adj) {
+      <span style="color: #333399; font-weight: bold">int</span> w <span style="color: #333333">=</span> e.dest;
+      <span style="color: #008800; font-weight: bold">if</span> (<span style="color: #333333">!</span>nodes[w].visited)
+        dfsVisit(w);
+    }
+  }
+
+  <span style="color: #888888">// --------------------------------------------------------------</span>
+  <span style="color: #888888">// Breadth-First Search (BFS): example implementation</span>
+  <span style="color: #888888">// --------------------------------------------------------------</span>
+  <span style="color: #333399; font-weight: bold">void</span> bfs(<span style="color: #333399; font-weight: bold">int</span> v) {
+    std<span style="color: #333333">::</span>cout <span style="color: #333333">&lt;&lt;</span> <span style="background-color: #fff0f0">&quot;bfs(&quot;</span> <span style="color: #333333">&lt;&lt;</span> v <span style="color: #333333">&lt;&lt;</span> <span style="background-color: #fff0f0">&quot;):&quot;</span>;
+    clearVisited();
+    std<span style="color: #333333">::</span>queue<span style="color: #333333">&lt;</span><span style="color: #333399; font-weight: bold">int</span><span style="color: #333333">&gt;</span> q; <span style="color: #888888">// queue of nodes still to be processed</span>
+    q.push(v);
+    nodes[v].visited <span style="color: #333333">=</span> <span style="color: #007020">true</span>;
+    <span style="color: #008800; font-weight: bold">while</span> (<span style="color: #333333">!</span>q.empty()) { <span style="color: #888888">// while there are still nodes to process</span>
+      <span style="color: #333399; font-weight: bold">int</span> u <span style="color: #333333">=</span> q.front(); q.pop();
+      std<span style="color: #333333">::</span>cout <span style="color: #333333">&lt;&lt;</span> <span style="background-color: #fff0f0">&quot; &quot;</span> <span style="color: #333333">&lt;&lt;</span> u; <span style="color: #888888">// show node order</span>
+      <span style="color: #008800; font-weight: bold">for</span> (<span style="color: #008800; font-weight: bold">const</span> Edge <span style="color: #333333">&amp;</span><span style="color: #997700; font-weight: bold">e</span> : nodes[u].adj) {
+        <span style="color: #333399; font-weight: bold">int</span> w <span style="color: #333333">=</span> e.dest;
+        <span style="color: #008800; font-weight: bold">if</span> (<span style="color: #333333">!</span>nodes[w].visited) {
+          q.push(w);
+          nodes[w].visited <span style="color: #333333">=</span> <span style="color: #007020">true</span>;
+        }
+      }
+    }
+    std<span style="color: #333333">::</span>cout <span style="color: #333333">&lt;&lt;</span> std<span style="color: #333333">::</span>endl;
+  }
+
+  <span style="color: #888888">// ---------------------------------------------------------</span>
+  <span style="color: #888888">// TODO: put the functions you need to implement below this</span>
+  <span style="color: #888888">// ---------------------------------------------------------</span>
+
+
+};
+
+<span style="color: #557799">#endif</span>
+</pre></div>

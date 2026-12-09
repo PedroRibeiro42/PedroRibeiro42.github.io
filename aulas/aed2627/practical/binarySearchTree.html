@@ -1,0 +1,175 @@
+<!-- HTML generated using hilite.me --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%"><span style="color: #888888">// -------------------------------------------------------------</span>
+<span style="color: #888888">// Algoritmos e Estruturas de Dados 2026/2027 - LEIC (FCUP/FEUP)</span>
+<span style="color: #888888">// http://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/</span>
+<span style="color: #888888">// -------------------------------------------------------------</span>
+<span style="color: #888888">// Binary Search Tree</span>
+<span style="color: #888888">// Last update: 11/11/2026</span>
+<span style="color: #888888">// -------------------------------------------------------------</span>
+<span style="color: #888888">// Note: as mentioned in the lectures, the recursive helper methods</span>
+<span style="color: #888888">// should ideally be private. Here everything is public, so that you</span>
+<span style="color: #888888">// can add new methods (and their helpers) anywhere in the class.</span>
+<span style="color: #888888">// -------------------------------------------------------------</span>
+
+<span style="color: #557799">#ifndef BSTREE_H</span>
+<span style="color: #557799">#define BSTREE_H</span>
+
+<span style="color: #557799">#include</span> <span style="color: #888888">&lt;iostream&gt;</span><span style="color: #557799"></span>
+<span style="color: #557799">#include</span> <span style="color: #888888">&lt;algorithm&gt;</span><span style="color: #557799"></span>
+
+<span style="color: #008800; font-weight: bold">template</span> <span style="color: #333333">&lt;</span><span style="color: #008800; font-weight: bold">class</span> <span style="color: #BB0066; font-weight: bold">T</span><span style="color: #333333">&gt;</span> <span style="color: #008800; font-weight: bold">class</span> <span style="color: #BB0066; font-weight: bold">BSTree</span> {
+<span style="color: #008800; font-weight: bold">private</span><span style="color: #333333">:</span>
+  <span style="color: #008800; font-weight: bold">struct</span> Node {
+    T value;            <span style="color: #888888">// The value stored on the node</span>
+    Node <span style="color: #333333">*</span>left, <span style="color: #333333">*</span>right; <span style="color: #888888">// Pointers to left and right child</span>
+  };
+
+  <span style="color: #888888">// The tree</span>
+  Node <span style="color: #333333">*</span>root;           <span style="color: #888888">// Pointer to the root node</span>
+
+<span style="color: #008800; font-weight: bold">public</span><span style="color: #333333">:</span>
+  <span style="color: #888888">// Constructor: initially the tree is empty</span>
+  BSTree() {
+    root <span style="color: #333333">=</span> <span style="color: #008800; font-weight: bold">nullptr</span>;
+  }
+
+  <span style="color: #888888">// Copies are forbidden (as in the BTree class of the binary trees lecture)</span>
+  BSTree(<span style="color: #008800; font-weight: bold">const</span> BSTree <span style="color: #333333">&amp;</span>) <span style="color: #333333">=</span> <span style="color: #008800; font-weight: bold">delete</span>;              <span style="color: #888888">// no copy constructor</span>
+  BSTree <span style="color: #333333">&amp;</span> <span style="color: #008800; font-weight: bold">operator</span><span style="color: #333333">=</span>(<span style="color: #008800; font-weight: bold">const</span> BSTree <span style="color: #333333">&amp;</span>) <span style="color: #333333">=</span> <span style="color: #008800; font-weight: bold">delete</span>;  <span style="color: #888888">// no copy assignment</span>
+
+  <span style="color: #888888">// Destructor: delete all nodes</span>
+  <span style="color: #333333">~</span>BSTree() {
+    destroy(root);
+  }
+
+  <span style="color: #888888">// Recursively delete left and right subtrees and then current node</span>
+  <span style="color: #333399; font-weight: bold">void</span> destroy(Node <span style="color: #333333">*</span>n) {
+    <span style="color: #008800; font-weight: bold">if</span> (n <span style="color: #333333">==</span> <span style="color: #008800; font-weight: bold">nullptr</span>) <span style="color: #008800; font-weight: bold">return</span>;
+    destroy(n<span style="color: #333333">-&gt;</span>left);
+    destroy(n<span style="color: #333333">-&gt;</span>right);
+    <span style="color: #008800; font-weight: bold">delete</span> n;
+  }
+
+  <span style="color: #888888">// ---------------------------------------------------------</span>
+  <span style="color: #888888">// Count the number of nodes</span>
+  <span style="color: #888888">// ---------------------------------------------------------</span>
+
+  <span style="color: #333399; font-weight: bold">int</span> numberNodes() <span style="color: #008800; font-weight: bold">const</span> {
+    <span style="color: #008800; font-weight: bold">return</span> numberNodes(root);
+  }
+
+  <span style="color: #333399; font-weight: bold">int</span> numberNodes(Node <span style="color: #333333">*</span>n) <span style="color: #008800; font-weight: bold">const</span> {
+    <span style="color: #008800; font-weight: bold">if</span> (n <span style="color: #333333">==</span> <span style="color: #008800; font-weight: bold">nullptr</span>) <span style="color: #008800; font-weight: bold">return</span> <span style="color: #0000DD; font-weight: bold">0</span>;
+    <span style="color: #008800; font-weight: bold">return</span> <span style="color: #0000DD; font-weight: bold">1</span> <span style="color: #333333">+</span> numberNodes(n<span style="color: #333333">-&gt;</span>left) <span style="color: #333333">+</span> numberNodes(n<span style="color: #333333">-&gt;</span>right);
+  }
+
+  <span style="color: #888888">// ---------------------------------------------------------</span>
+  <span style="color: #888888">// Height of the tree</span>
+  <span style="color: #888888">// ---------------------------------------------------------</span>
+
+  <span style="color: #333399; font-weight: bold">int</span> height() <span style="color: #008800; font-weight: bold">const</span> {
+    <span style="color: #008800; font-weight: bold">return</span> height(root);
+  }
+
+  <span style="color: #333399; font-weight: bold">int</span> height(Node <span style="color: #333333">*</span>n) <span style="color: #008800; font-weight: bold">const</span> {
+    <span style="color: #008800; font-weight: bold">if</span> (n <span style="color: #333333">==</span> <span style="color: #008800; font-weight: bold">nullptr</span>) <span style="color: #008800; font-weight: bold">return</span> <span style="color: #333333">-</span><span style="color: #0000DD; font-weight: bold">1</span>;
+    <span style="color: #008800; font-weight: bold">return</span> <span style="color: #0000DD; font-weight: bold">1</span> <span style="color: #333333">+</span> std<span style="color: #333333">::</span>max(height(n<span style="color: #333333">-&gt;</span>left), height(n<span style="color: #333333">-&gt;</span>right));
+  }
+
+  <span style="color: #888888">// ---------------------------------------------------------</span>
+  <span style="color: #888888">// Does the tree contain value &#39;val&#39;? (see slide 15)</span>
+  <span style="color: #888888">// ---------------------------------------------------------</span>
+
+  <span style="color: #333399; font-weight: bold">bool</span> contains(<span style="color: #008800; font-weight: bold">const</span> T <span style="color: #333333">&amp;</span> val) <span style="color: #008800; font-weight: bold">const</span> {
+    <span style="color: #008800; font-weight: bold">return</span> contains(root, val);
+  }
+
+  <span style="color: #333399; font-weight: bold">bool</span> contains(Node <span style="color: #333333">*</span>n, <span style="color: #008800; font-weight: bold">const</span> T <span style="color: #333333">&amp;</span> val) <span style="color: #008800; font-weight: bold">const</span> {
+    <span style="color: #008800; font-weight: bold">if</span> (n <span style="color: #333333">==</span> <span style="color: #008800; font-weight: bold">nullptr</span>) <span style="color: #008800; font-weight: bold">return</span> <span style="color: #007020">false</span>;
+    <span style="color: #008800; font-weight: bold">if</span> (val <span style="color: #333333">&lt;</span> n<span style="color: #333333">-&gt;</span>value) <span style="color: #008800; font-weight: bold">return</span> contains(n<span style="color: #333333">-&gt;</span>left, val);
+    <span style="color: #008800; font-weight: bold">if</span> (val <span style="color: #333333">&gt;</span> n<span style="color: #333333">-&gt;</span>value) <span style="color: #008800; font-weight: bold">return</span> contains(n<span style="color: #333333">-&gt;</span>right, val);
+    <span style="color: #008800; font-weight: bold">return</span> <span style="color: #007020">true</span>;
+  }
+
+  <span style="color: #888888">// ---------------------------------------------------------</span>
+  <span style="color: #888888">// Insert value &#39;val&#39; in the tree (see slide 16)</span>
+  <span style="color: #888888">// Returns true if insertion succeeded, false otherwise</span>
+  <span style="color: #888888">// ---------------------------------------------------------</span>
+
+  <span style="color: #333399; font-weight: bold">bool</span> insert(<span style="color: #008800; font-weight: bold">const</span> T <span style="color: #333333">&amp;</span> val) {
+    <span style="color: #008800; font-weight: bold">if</span> (contains(val)) <span style="color: #008800; font-weight: bold">return</span> <span style="color: #007020">false</span>;
+    root <span style="color: #333333">=</span> insert(root, val);
+    <span style="color: #008800; font-weight: bold">return</span> <span style="color: #007020">true</span>;
+  }
+
+  Node <span style="color: #333333">*</span>insert(Node <span style="color: #333333">*</span>n, <span style="color: #008800; font-weight: bold">const</span> T <span style="color: #333333">&amp;</span> val) {
+    <span style="color: #008800; font-weight: bold">if</span> (n <span style="color: #333333">==</span> <span style="color: #008800; font-weight: bold">nullptr</span>) {
+      Node <span style="color: #333333">*</span>aux <span style="color: #333333">=</span> <span style="color: #008800; font-weight: bold">new</span> Node;
+      aux<span style="color: #333333">-&gt;</span>value <span style="color: #333333">=</span> val;
+      aux<span style="color: #333333">-&gt;</span>left <span style="color: #333333">=</span> aux<span style="color: #333333">-&gt;</span>right <span style="color: #333333">=</span> <span style="color: #008800; font-weight: bold">nullptr</span>;
+      <span style="color: #008800; font-weight: bold">return</span> aux;
+    } <span style="color: #008800; font-weight: bold">else</span> <span style="color: #008800; font-weight: bold">if</span> (val <span style="color: #333333">&lt;</span> n<span style="color: #333333">-&gt;</span>value) {
+      n<span style="color: #333333">-&gt;</span>left <span style="color: #333333">=</span> insert(n<span style="color: #333333">-&gt;</span>left, val);
+    } <span style="color: #008800; font-weight: bold">else</span> <span style="color: #008800; font-weight: bold">if</span> (val <span style="color: #333333">&gt;</span> n<span style="color: #333333">-&gt;</span>value) {
+      n<span style="color: #333333">-&gt;</span>right <span style="color: #333333">=</span> insert(n<span style="color: #333333">-&gt;</span>right, val);
+    }
+    <span style="color: #008800; font-weight: bold">return</span> n;
+  }
+
+  <span style="color: #888888">// ---------------------------------------------------------</span>
+  <span style="color: #888888">// Remove value &#39;val&#39; from the tree (see slide 17)</span>
+  <span style="color: #888888">// Returns true if removal succeeded, false otherwise</span>
+  <span style="color: #888888">// ---------------------------------------------------------</span>
+
+  <span style="color: #333399; font-weight: bold">bool</span> remove(<span style="color: #008800; font-weight: bold">const</span> T <span style="color: #333333">&amp;</span> val) {
+    <span style="color: #008800; font-weight: bold">if</span> (<span style="color: #333333">!</span>contains(val)) <span style="color: #008800; font-weight: bold">return</span> <span style="color: #007020">false</span>;
+    root <span style="color: #333333">=</span> remove(root, val);
+    <span style="color: #008800; font-weight: bold">return</span> <span style="color: #007020">true</span>;
+  }
+
+  Node <span style="color: #333333">*</span>remove(Node <span style="color: #333333">*</span>n, <span style="color: #008800; font-weight: bold">const</span> T <span style="color: #333333">&amp;</span> val) {
+    <span style="color: #008800; font-weight: bold">if</span> (val <span style="color: #333333">&lt;</span> n<span style="color: #333333">-&gt;</span>value) n<span style="color: #333333">-&gt;</span>left <span style="color: #333333">=</span> remove(n<span style="color: #333333">-&gt;</span>left, val);
+    <span style="color: #008800; font-weight: bold">else</span> <span style="color: #0066BB; font-weight: bold">if</span> (val <span style="color: #333333">&gt;</span> n<span style="color: #333333">-&gt;</span>value) n<span style="color: #333333">-&gt;</span>right <span style="color: #333333">=</span> remove(n<span style="color: #333333">-&gt;</span>right, val);
+    <span style="color: #008800; font-weight: bold">else</span> <span style="color: #0066BB; font-weight: bold">if</span> (n<span style="color: #333333">-&gt;</span>left <span style="color: #333333">==</span> <span style="color: #008800; font-weight: bold">nullptr</span>) {
+      Node <span style="color: #333333">*</span>tmp <span style="color: #333333">=</span> n<span style="color: #333333">-&gt;</span>right; <span style="color: #008800; font-weight: bold">delete</span> n; <span style="color: #008800; font-weight: bold">return</span> tmp; <span style="color: #888888">// free the removed node</span>
+    } <span style="color: #008800; font-weight: bold">else</span> <span style="color: #0066BB; font-weight: bold">if</span> (n<span style="color: #333333">-&gt;</span>right <span style="color: #333333">==</span> <span style="color: #008800; font-weight: bold">nullptr</span>) {
+      Node <span style="color: #333333">*</span>tmp <span style="color: #333333">=</span> n<span style="color: #333333">-&gt;</span>left; <span style="color: #008800; font-weight: bold">delete</span> n; <span style="color: #008800; font-weight: bold">return</span> tmp;  <span style="color: #888888">// free the removed node</span>
+    } <span style="color: #008800; font-weight: bold">else</span> {
+      Node <span style="color: #333333">*</span>max <span style="color: #333333">=</span> n<span style="color: #333333">-&gt;</span>left;
+      <span style="color: #008800; font-weight: bold">while</span> (max<span style="color: #333333">-&gt;</span>right <span style="color: #333333">!=</span> <span style="color: #008800; font-weight: bold">nullptr</span>) max <span style="color: #333333">=</span> max<span style="color: #333333">-&gt;</span>right;
+      n<span style="color: #333333">-&gt;</span>value <span style="color: #333333">=</span> max<span style="color: #333333">-&gt;</span>value;
+      n<span style="color: #333333">-&gt;</span>left <span style="color: #333333">=</span> remove(n<span style="color: #333333">-&gt;</span>left, max<span style="color: #333333">-&gt;</span>value);
+    }
+    <span style="color: #008800; font-weight: bold">return</span> n;
+  }
+
+  <span style="color: #888888">// ---------------------------------------------------------</span>
+  <span style="color: #888888">// Print tree in PreOrder, including N for the null nodes</span>
+  <span style="color: #888888">// (this is the serialization seen in the binary trees lecture)</span>
+  <span style="color: #888888">// ---------------------------------------------------------</span>
+
+  <span style="color: #333399; font-weight: bold">void</span> printPreOrder() <span style="color: #008800; font-weight: bold">const</span> {
+    std<span style="color: #333333">::</span>cout <span style="color: #333333">&lt;&lt;</span> <span style="background-color: #fff0f0">&quot;preOrder:&quot;</span>;
+    printPreOrder(root);
+    std<span style="color: #333333">::</span>cout <span style="color: #333333">&lt;&lt;</span> std<span style="color: #333333">::</span>endl;
+  }
+
+  <span style="color: #333399; font-weight: bold">void</span> printPreOrder(Node <span style="color: #333333">*</span>n) <span style="color: #008800; font-weight: bold">const</span> {
+    <span style="color: #008800; font-weight: bold">if</span> (n <span style="color: #333333">==</span> <span style="color: #008800; font-weight: bold">nullptr</span>)
+      std<span style="color: #333333">::</span>cout <span style="color: #333333">&lt;&lt;</span> <span style="background-color: #fff0f0">&quot; N&quot;</span>;
+    <span style="color: #008800; font-weight: bold">else</span> {
+      std<span style="color: #333333">::</span>cout <span style="color: #333333">&lt;&lt;</span> <span style="background-color: #fff0f0">&quot; &quot;</span> <span style="color: #333333">&lt;&lt;</span> n<span style="color: #333333">-&gt;</span>value;
+      printPreOrder(n<span style="color: #333333">-&gt;</span>left);
+      printPreOrder(n<span style="color: #333333">-&gt;</span>right);
+    }
+  }
+
+  <span style="color: #888888">// ---------------------------------------------------------</span>
+  <span style="color: #888888">// TODO: put the functions you need to implement below this</span>
+  <span style="color: #888888">// ---------------------------------------------------------</span>
+
+
+
+};
+
+<span style="color: #557799">#endif</span>
+</pre></div>

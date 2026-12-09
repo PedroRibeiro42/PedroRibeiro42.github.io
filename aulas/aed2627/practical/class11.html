@@ -1,0 +1,185 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+	<title>Practical Class #11 - Priority Queues and Heaps</title>
+	<link rel="StyleSheet" href="practical.css" type="text/css">
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+	<meta http-equiv="content-type" content="text/html;charset=utf-8" />
+</head>
+
+<body>
+
+  <h3><a href="../index.html">Algorithms and Data Structures 2026/2027</a> (L.EIC011) - DCC/FCUP & DEI/FEUP</h3>
+  <h1>Practical Class #11 - Priority Queues and Heaps<br>
+    <small><small>(07/12 to 11/12)</small></small>
+  </h1>
+
+  <hr>
+
+<h2>Lectures Content <a href="../material.html#slides"><img height="30" src="../images/lecture_slides.png" border="0"></a></h2>
+
+  <p>This class is about <b>priority queues</b> and <b>heaps</b>. It is therefore convenient that you know what was discussed on the lectures:
+    <ul>
+      <li><a href="../slides/11_priority_queues_heaps.pdf">Slides: 11 - Priority Queues and Heaps</a>
+    </ul>
+
+    <hr>
+
+  <h2>Implementation Content <a href="https://mooshak.dcc.fc.up.pt/~aed"><img height="30" src="mooshak.gif" border="0"></a></h2>
+
+  <p>This class includes the following implementation exercises available on <a href="https://mooshak.dcc.fc.up.pt/~aed/">Mooshak</a>:
+
+  <ul>
+    <li><a class="important" href="../problems/aed074.html">[AED074] Is this a Heap?</a> <span style="color:DarkGreen">(main exercises)</span>
+    <li><a class="important" href="../problems/aed075.html">[AED075] Rope Connections</a> <span style="color:DarkGreen">(main exercises)</span>
+    <li><a class="important" href="../problems/aed076.html">[AED076] Highest Bidder</a> <span style="color:DarkGreen">(main exercises)</span>
+    <li><a class="important" href="../problems/aed077.html">[AED077] Space Tourism</a> <span style="color:DarkSlateBlue">(extra exercises)</span>
+    <li><a class="important" href="../problems/aed078.html">[AED078] Fair Price</a> <span style="color:DarkRed">(challenge exercises)</span>
+  </ul>
+
+  <hr>
+
+  <p><big><b>1. Understanding Priority Queues and Heaps</b></big></p>
+
+  <p>A <b>priority queue</b> ADT (<i>abstract data type</i>) maintains a collection of elements, allowing for the efficient insertion of new elements and removal of the element with the <b><i>highest priority</i></b> (let's assume for the purposes of this exercise that the highest priority is the largest).</p>
+
+  <p>One way to implement priority queues with efficient operations in <b>logarithmic time</b> is to use a special type of tree called <b>binary heap</b>. In a (max) heap, any node must always be greater than or equal to its children (meaning that the largest of all is at the root). Furthermore, a heap is a complete tree (all levels full, except potentially the last one, with the nodes placed as far to the left as possible), which implies that it is balanced and has height \(\mathcal{O}(\log n)\). A heap is typically implemented using an array, where the node at position \(i\) has as its children the nodes at positions \(2i\) and \(2i + 1\).</p>
+
+  <p>The way a heap works was explained in the lectures: <a href="../slides/11_priority_queues_heaps.pdf">11 - Priority Queues and Heaps</a> <span style="color:#000055">[slides 9 to 16]</span></p>
+
+  <ol type="a">
+
+    <li><b>Visualizing Heaps</b><br><br>
+
+      Use the following page (also shown in the lectures <span style="color:#000055">[slide 17]</span>) to interact and visualize heaps, experimenting at least with several insertions (<i>Insert(v)</i>) and removals (<i>ExtractMax()</i>), trying to understand what's happening and how heaps work:<br>
+      <a href="https://visualgo.net/en/heap">VisuAlgo - Binary Heap</a><br><br>
+
+      <a href="https://visualgo.net/en/heap"><img src="heaps_visualization.png" width="500"></a><br><br>
+
+    <li><b>A (simple) heap implementation</b>
+
+       <p>Download the following two files: <a class="code" href="maxHeap.h">maxHeap.h</a> (see it in <a href="maxHeap.html">html</a>) and <a class="code" href="testHeap.cpp">testHeap.cpp</a> (see it in <a href="testHeap.html">html</a>) with the max heap implementation explained in the lectures (the same code as in <span style="color:#000055">[slides 28 to 33]</span>).</p>
+
+        <p>Compile and execute the code. The whole <span class="code">MaxHeap&lt;T&gt;</span> class is contained in the .h file, so you just need to compile <span class="code">testHeap.cpp</span> (make sure they are in the same directory, so that the line <span class="code">#include "maxHeap.h"</span> knows where to find the file it wants to include). If you are on a shell, you could for instance run <span class="shell">g++ -std=c++17 -o testHeap testHeap.cpp</span> to obtain an executable with the name <i>testHeap</i>.</p>
+
+        <p>Running the code you should obtain the following as the output:</p>
+
+<pre class="shell">h.max() = 91
+91 83 71 61 53 42 37 23 17 9
+h.max() = -1
+</pre>
+
+     <p>Experiment a bit with the code. For instance, can you create a heap of strings, populate it and then remove the elements one by one to see the order in which they come out? (slide 35 shows an example)</p>
+
+  </ol>
+
+  <br>
+
+  <hr>
+
+    <p><big><b>2. A first problem with heaps</b></big></p>
+
+  <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height="30"></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed074.html">[AED074] Is this a Heap?</a>.<br>
+    <b>Desired time complexity:</b> \(\mathcal{O}(L)\) <i>(for each array, where <b>L</b> is its length)</i>
+  </p>
+
+  <p>This exercise is designed to make sure you understand the <b>heap invariant</b> (a parent always has a priority higher than or equal to that of its children) and how to access the children of a node when the heap is stored as an array <span style="color:#000055">[slides 9 and 11]</span>.</p>
+
+  <p>It is pretty straightforward and you just need to do what is asked &#128521;</p>
+
+  <details name="hint">
+    <summary>Hints</summary>
+<p>- Traverse each position <i>i</i> of the array and check if its children (positions <i>2i</i> and <i>2i+1</i>), when they exist, are always smaller than or equal to the parent, to see if it is a max heap (or greater than or equal to the parent, for a min heap). Careful: these positions assume the root is at position 1, as in the statement; if you store the array starting at index 0, the children of <i>i</i> are at <i>2i+1</i> and <i>2i+2</i><br><br>
+- Be careful with the case where all elements are the same (it is both a max and a min heap)
+</details>
+
+  <br>
+
+  <hr>
+
+    <p><big><b>3. Using Heaps with integers</b></big></p>
+
+  <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height="30"></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed075.html">[AED075] Rope Connections</a>.<br>
+    <b>Desired time complexity:</b> \(\mathcal{O}(N \log N)\) <i>(where <b>N</b> is the number of ropes)</i>
+  </p>
+
+  <p>Can you devise a <a href="https://en.wikipedia.org/wiki/Greedy_algorithm">greedy strategy</a> that gives the minimum cost? Which should be the initial choice? And after that?</p>
+
+  <p>For this problem we suggest you use the C++ <a href="https://en.cppreference.com/w/cpp/container/priority_queue">priority_queue</a> (see <span style="color:#000055">[slides 36 to 39]</span> for example usages).</p>
+
+  <details name="hint">
+    <summary>Hints</summary>
+<p>- Always choose the two ropes with minimum length available, until you have only one rope<br><br>
+- To implement this efficiently, keep a priority_queue <i>q</i> with all the ropes:<br>
+&nbsp; &nbsp; . At the beginning insert all rope lengths in <i>q</i><br>
+&nbsp; &nbsp; . Keep removing the two smallest lengths <i>l1</i> and <i>l2</i> from <i>q</i> and reinsert <i>l1+l2</i> in <i>q</i> (adding <i>l1+l2</i> to the cost)<br><br>
+- The C++ priority_queue is a max heap by default and here you want the minimum length: you can use a min-heap, created with the comparator <i>greater&lt;int&gt;</i> (slide 39)... or you can keep on the queue the negative versions of the lengths!
+</details>
+
+  <br>
+
+  <hr>
+
+    <p><big><b>4. Using Heaps with persons (that have a name and a priority)</b></big></p>
+
+  <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height="30"></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed076.html">[AED076] Highest Bidder</a>.<br>
+    <b>Desired time complexity:</b> \(\mathcal{O}(N \log N)\) <i>(where <b>N</b> is the number of events)</i>
+  </p>
+
+  <p>Can you think of how priority queues will be helpful for this problem?</p>
+
+  <p>For this problem we suggest you use the C++ <a href="https://en.cppreference.com/w/cpp/container/priority_queue">priority_queue</a> (see <span style="color:#000055">[slides 36 to 39]</span> for example usages).</p>
+
+  <details name="hint">
+    <summary>Hints</summary>
+<p>- Just keep a priority_queue with all the current offers<br><br>
+- Any time there is a sale, remove the highest offer from the queue<br><br>
+- Since you need to know the name of the highest bidder, you can for instance have a priority_queue of <i>pair&lt;int, string&gt;</i> (pairs are compared by their first element first, so the price offered is effectively used as the priority)
+</details>
+
+  <br>
+
+  <hr>
+
+  <h2>Extra Exercises for Consolidating your knowledge <span style="color:DarkSlateBlue">[extra]</span></h2>
+
+    <p><big><b>5. Simulation and Priority Queues</b></big></p>
+
+  <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height="30"></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed077.html">[AED077] Space Tourism</a>.<br>
+    <b>Desired time complexity:</b> \(\mathcal{O}(N \log N)\) <i>(where <b>N</b> is the number of clients)</i>
+  </p>
+
+  <p>For this problem we suggest you use the C++ <a href="https://en.cppreference.com/w/cpp/container/priority_queue">priority_queue</a>. Here the priority depends on more than one value, so a custom comparator can be useful (see <span style="color:#000055">[slide 38]</span>).</p>
+
+  <details name="hint">
+    <summary>Hints</summary>
+<p>Can you do this one by yourself? &#128522;
+</details>
+
+  <br>
+
+  <hr>
+
+  <h2>Challenge Exercises <span style="color:DarkRed">[challenge]</span></h2>
+
+  <p>The main idea of the challenge problems is to give you the opportunity of improving your problem solving abilities.</p>
+
+   <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height=30 ></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed078.html">[AED078] Fair Price</a>.</p>
+
+  <p>For this class, the problem involves... priority queues! (of course &#128513;) Be careful with the limits: an efficient solution is needed.</p>
+
+  <p>Since this is a challenge, I will not give you any hints, but if you are stuck just contact @PedroRibeiro on Discord. Feel free to also contact @PedroRibeiro to discuss your accepted solution.</p>
+
+  <p>Happy coding! &#128522;</p>
+
+<hr>
+<p class="footer">Pedro Ribeiro & Ana Paula Tomás (DCC/FCUP) / Last Update: <b><script language="Javascript">document.write(document.lastModified )</script></b></p>
+</body>
+
+</html>

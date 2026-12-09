@@ -1,0 +1,106 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+	<title>Information for the 2nd Practical Test</title>
+	<link rel="StyleSheet" href="practical.css" type="text/css">
+	<meta http-equiv="content-type" content="text/html;charset=utf-8" />
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+
+<body>
+  <h3><a href="../index.html">Algorithms and Data Structures 2026/2027</a> (L.EIC011) - DCC/FCUP & DEI/FEUP</h3>
+  <h1>Information for the 2nd Practical Test<br></h1>
+<hr>
+
+<h3>General Information</h3>
+
+<ul>
+  <li><b>Date:</b> 12/12/2026 (saturday)
+  <li><b>Time:</b> There will be two shifts for the test (08:30 and 11:00). <span style="color:red">Be at your lab at least 15 minutes before your shift.</span>
+    <i>[if you have a preference for one of the shifts, indicate it on <a href="https://mooshak.dcc.fc.up.pt/~aed/">Mooshak</a> (contest "Schedule Preference for Test #2") until 23:59 of 09/12/2026 (wednesday); the allocation of students to a particular shift and computer lab will be given until 14:00 of 10/12/2026 (thursday)]</i>
+    <!--[<a href="../evaluation/distribution_test2.pdf">see student allocation to shift and room</a>] <i>(protected access)</i>-->
+  <li><b>Place:</b> FEUP Computer Labs (B Building)
+  </li>
+  <li><b>Duration:</b> 2h
+  <li><b>Method:</b> the test will be individual and will consist of practical problems for which you can submit C++ code to Mooshak and receive feedback that might include public test cases, like in the practical classes
+  <li><b>Language:</b> all problems will be available in english and in portuguese
+  <li><b>Environment:</b> the computers will have Linux, with GCC available at command line, and usual IDEs, with at least VSCode able to compile/execute (but you should know how to compile in a shell); you will have access to documentation (local copy of <a href="https://en.cppreference.com/w/">cppreference</a>) and to a local copy of the course website (including lecture slides and practical classes, with all auxiliary files)
+  <li><b>Scoring:</b> this test is worth between 2.5 and 3.5 points out of 20 (12.5% to 17.5% of your class grade, depending on the weighting that applies to the practical component) [see <a href="../evaluation.html#grades">explanation and calculation formula of final grade</a>]<br>
+    You will have 4 exercises in Mooshak, each worth 25%.
+    In all exercises there will be <b>partial scoring</b> (e.g. passes some tests, fails on others) to accommodate for aspects such as border cases or different algorithmic complexities.<br>
+    When submitting, you will know the score you got on all tests. Your grade on a problem will be the grade of your best submission on that problem (the one with the highest score)<br>
+</ul>
+
+<hr>
+
+<h3>Specific goals for each exercise and training problems</h3>
+
+  <ol>
+
+    <li>[25%] <b>Exercise 1: methods in a binary tree</b> <i>(this exercise will roughly correspond to contents of practical class <a href="class07.html">#07</a>)</i><br>
+      You will need to add one or more small methods to the binary tree class given in the lectures and used in the practical classes (class BTree&lt;T&gt;: <a href="binaryTree.html">see code</a> | <a href="binaryTree.h">download code</a>).
+      <ul>
+        <li><b>Training Problems:</b>
+          <a href="../problems/aed039.html">[AED039]</a>
+          <a href="../problems/aed040.html">[AED040]</a>
+          <a href="../problems/aed041.html">[AED041]</a>
+          <a href="../problems/aed042.html">[AED042]</a>
+          <a href="../problems/aed043.html">[AED043]</a>
+          (and also <a href="../problems/aed044.html">[AED044]</a> <a href="../problems/aed045.html">[AED045]</a>)
+      </ul>
+      &nbsp;
+      <br>
+
+    <li>[25%] <b>Exercise 2: DFS method in a graph</b> <i>(this exercise will roughly correspond to contents of practical class <a href="class09.html">#09</a> and <a href="class10.html">#10</a>)</i><br>
+      You will need to add one or more methods to the graph class given in the lectures and used in the practical classes (class Graph: <a href="graph.html">see code</a> | <a href="graph.h">download code</a>). The suggested method to solve will be using DFS, but you can use any other graph traversal technique, if it solves the problem.
+      <ul>
+        <li><b>Training Problems:</b>
+          <a href="../problems/aed058.html">[AED058]</a>
+          <a href="../problems/aed059.html">[AED059]</a>
+          <a href="../problems/aed060.html">[AED060]</a>
+          <a href="../problems/aed061.html">[AED061]</a>
+          <a href="../problems/aed066.html">[AED066]</a>
+        <li><b>Additional Training:</b> <a href="../problems/aed062.html">[AED062]</a> uses DFS on a grid instead of the Graph class.
+          It is good practice for the traversal itself, but in the test the problem will be given directly
+          on a graph, using the Graph class.
+      </ul>
+      &nbsp;
+      <br>
+
+    <li>[25%] <b>Exercise 3: BFS method in a graph</b> <i>(this exercise will roughly correspond to contents of practical class <a href="class10.html">#10</a>)</i><br>
+      You will need to add one or more methods to the graph class given in the lectures and used in the practical classes (class Graph: <a href="graph.html">see code</a> | <a href="graph.h">download code</a>). The suggested method to solve will be using BFS, but you can use any other graph traversal technique, if it solves the problem.
+      <ul>
+        <li><b>Training Problems:</b>
+          <a href="../problems/aed064.html">[AED064]</a>
+          <a href="../problems/aed068.html">[AED068]</a>
+          <a href="../problems/aed069.html">[AED069]</a>
+        <li><b>Additional Training:</b> <a href="../problems/aed065.html">[AED065]</a> <a href="../problems/aed070.html">[AED070]</a> use BFS on a grid
+          (as in exercise 2, in the test the problem will be given on a graph, using the Graph class).
+      </ul>
+      &nbsp;
+      <br>
+
+    <li>[25%] <b>Exercise 4: a problem with STL containers</b> <i>(this exercise will roughly correspond to contents of practical class <a href="class06.html">#06</a> and <a href="class08.html">#08</a>)</i><br>
+      A problem whose solution might need data structures that were discussed in classes (such as lists, stacks, queues, sets and maps), but you can use any available STL implementation. The solution might need a certain complexity to pass all tests.
+      <ul>
+        <li><b>Training Problems:</b>
+          <a href="../problems/aed033.html">[AED033]</a>
+          <a href="../problems/aed034.html">[AED034]</a>
+          <a href="../problems/aed035.html">[AED035]</a>
+          <a href="../problems/aed047.html">[AED047]</a>
+          <a href="../problems/aed048.html">[AED048]</a>
+          <a href="../problems/aed049.html">[AED049]</a>
+          <a href="../problems/aed050.html">[AED050]</a>
+          (and also <a href="../problems/aed037.html">[AED037]</a> <a href="../problems/aed051.html">[AED051]</a>)
+      </ul>
+      &nbsp;
+      <br>
+
+  </ol>
+
+<hr>
+<p class="footer">Pedro Ribeiro & Ana Paula Tomás (DCC/FCUP) / Last Update: <b><script language="Javascript">document.write(document.lastModified )</script></b></p>
+</body>
+
+</html>

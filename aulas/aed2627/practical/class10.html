@@ -1,0 +1,253 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+	<title>Practical Class #10 - Graphs: BFS + Advanced DFS</title>
+	<link rel="StyleSheet" href="practical.css" type="text/css">
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+	<meta http-equiv="content-type" content="text/html;charset=utf-8" />
+</head>
+
+<body>
+
+  <h3><a href="../index.html">Algorithms and Data Structures 2026/2027</a> (L.EIC011) - DCC/FCUP & DEI/FEUP</h3>
+  <h1>Practical Class #10 - Graphs: BFS + Advanced DFS<br>
+    <small><small>(30/11 to 04/12)</small></small>
+  </h1>
+
+  <hr>
+
+<h2>Lectures Content <a href="../material.html#slides"><img height="30" src="../images/lecture_slides.png" border="0"></a></h2>
+
+  <p>This class is about <b>BFS</b> (breadth-first search) and some more advanced uses of <b>DFS</b>. It is therefore convenient that you know what was discussed on the lectures:
+    <ul>
+      <li><a href="../slides/9_graphs_intro_dfs.pdf">Slides: 9 - Graphs: Introduction and Depth-First Search</a>
+      <li><a href="../slides/10_graphs_dfs_bfs.pdf">Slides: 10 - Graphs: More DFS and Breadth-First Search</a>
+    </ul>
+
+  <p>Most exercises use the same graph class of the <a href="class09.html">practical class #09</a> (<a class="code" href="graph.h">graph.h</a>), so you are strongly advised to first do practical class #09 (at least the main exercises) and only then start this class. The main exercises start with BFS, which you should definitely master, and then come back to DFS.</p>
+
+    <hr>
+
+  <h2>Implementation Content <a href="https://mooshak.dcc.fc.up.pt/~aed"><img height="30" src="mooshak.gif" border="0"></a></h2>
+
+  <p>This class includes the following implementation exercises available on <a href="https://mooshak.dcc.fc.up.pt/~aed/">Mooshak</a>:
+
+  <ul>
+    <li><a class="important" href="../problems/aed064.html">[AED064] Node Distance</a> <span style="color:DarkGreen">(main exercises)</span>
+    <li><a class="important" href="../problems/aed065.html">[AED065] 2D Maze</a> <span style="color:DarkGreen">(main exercises)</span>
+    <li><a class="important" href="../problems/aed066.html">[AED066] Cycle Detection</a> <span style="color:DarkGreen">(main exercises)</span>
+    <li><a class="important" href="../problems/aed067.html">[AED067] Counting Strongly Connected Components</a> <span style="color:DarkGreen">(main exercises)</span>
+    <li><a class="important" href="../problems/aed068.html">[AED068] Graph Diameter</a> <span style="color:DarkSlateBlue">(extra exercises)</span>
+    <li><a class="important" href="../problems/aed069.html">[AED069] Shortest Path</a> <span style="color:DarkSlateBlue">(extra exercises)</span>
+    <li><a class="important" href="../problems/aed070.html">[AED070] Ash Cloud</a> <span style="color:DarkSlateBlue">(extra exercises)</span>
+    <li><a class="important" href="../problems/aed071.html">[AED071] Listing Strongly Connected Components</a> <span style="color:DarkSlateBlue">(extra exercises)</span>
+    <li><a class="important" href="../problems/aed072.html">[AED072] Magic Squares</a> <span style="color:DarkSlateBlue">(extra exercises)</span>
+    <li><a class="important" href="../problems/aed073.html">[AED073] Critical Substations</a> <span style="color:DarkRed">(challenge exercises)</span>
+  </ul>
+
+  <hr>
+
+  <p><big><b>1. Your first exercise with BFS in a graph</b></big></p>
+
+  <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height="30"></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed064.html">[AED064] Node Distance</a>.<br>
+    <b>Desired time complexity:</b> \(\mathcal{O}(|V| + |E|)\) <i>(where <b>V</b> is the set of nodes and <b>E</b> is the set of edges)</i>
+  </p>
+
+  <p>This exercise is directly explained in the lecture slides: <a href="../slides/10_graphs_dfs_bfs.pdf">10 - Graphs: More DFS and Breadth-First Search</a> <span style="color:#000055">[slides 23 to 25]</span></p>
+
+  <p>If you want you can have a look at a <a href="https://www.cs.usfca.edu/~galles/visualization/BFS.html">BFS visualization</a>.</p>
+
+  <p>Note that <span class="code">graph.h</span> already has the BFS of the lectures (slides 20 and 21), which you can reuse and extend. As in practical class #09, add the requested method (and anything it needs) at the end of the class and submit only <span class="code">graph.h</span>.</p>
+
+        <details name="hint">
+        <summary>Hints</summary>
+<p>- The solution is essentially in slide 25. Can you understand it?<br><br>
+- BFS visits the nodes by increasing distance from the start, so the first time you reach a node, you reach it with the shortest distance<br><br>
+- Add an extra attribute to each node to store the distance; update it each time you reach a new node (if <i>w</i> was reached from <i>u</i>, then <i>w</i>.dist = <i>u</i>.dist + 1)
+</details>
+
+  <br>
+
+  <hr>
+
+    <p><big><b>2. BFS... on a grid!</b></big></p>
+
+  <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height="30"></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed065.html">[AED065] 2D Maze</a>.<br>
+    <b>Desired time complexity:</b> \(\mathcal{O}(R \times C)\) <i>(where <b>R</b> is the number of rows and <b>C</b> the number of columns)</i>
+  </p>
+
+  <p>This exercise was discussed in the lectures: see <a href="../slides/10_graphs_dfs_bfs.pdf">10 - Graphs: More DFS and Breadth-First Search</a> <span style="color:#000055">[slide 28]</span>. It is a complete program (as the flood fill exercise of practical class #09), not a method of the graph class.</p>
+
+    <details name="hint">
+    <summary>Hints</summary>
+<p>- Do a BFS on the grid: your queue can be a queue of coordinates (e.g. a queue of <i>pair&lt;int, int&gt;</i>)<br><br>
+- Slide 32 shows a BFS on a grid (with several starting cells; here there is only one, the player): see how it uses a matrix of distances and the <i>dy</i>/<i>dx</i> arrays for the 4 neighbours. Careful: there '#' is ash, here it is a wall, which the player cannot enter<br><br>
+- Besides this, it is just a normal BFS, and the answer is the distance to the treasure &#128515;
+</details>
+
+  <br>
+
+  <hr>
+
+    <p><big><b>3. Detecting Cycles</b></big></p>
+
+  <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height="30"></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed066.html">[AED066] Cycle Detection</a>.<br>
+    <b>Desired time complexity:</b> \(\mathcal{O}(|V| + |E|)\) <i>(where <b>V</b> is the set of nodes and <b>E</b> is the set of edges)</i>
+  </p>
+
+  <p>Back to DFS. A possible solution is directly explained in the lecture slides: <a href="../slides/10_graphs_dfs_bfs.pdf">10 - Graphs: More DFS and Breadth-First Search</a> <span style="color:#000055">[slides 4 to 8]</span>.</p>
+
+  <p>Do you understand why it works? Can you implement the idea in C++ using the graph class provided?</p>
+
+  <details name="hint">
+    <summary>Hints</summary>
+<p>- You can add a new attribute to the node struct, indicating its color (for instance an <i>int</i>, as in slide 8)<br><br>
+- You can then use the colors (white, gray, black) in your dfs, as explained in the slides
+</details>
+
+  <br>
+
+  <hr>
+
+    <p><big><b>4. Strongly Connected Components</b></big></p>
+
+  <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height="30"></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed067.html">[AED067] Counting Strongly Connected Components</a>.<br>
+    <b>Desired time complexity:</b> \(\mathcal{O}(|V| + |E|)\) <i>(where <b>V</b> is the set of nodes and <b>E</b> is the set of edges)</i>
+  </p>
+
+  <p>This exercise is directly explained in the lecture slides: <a href="../slides/10_graphs_dfs_bfs.pdf">10 - Graphs: More DFS and Breadth-First Search</a> <span style="color:#000055">[slides 9 to 15]</span>, with Kosaraju's algorithm.</p>
+
+  <p>Do you understand why Kosaraju's algorithm works? Can you implement the idea in C++ using the graph class provided? Have a look at a <a href="https://www.cs.usfca.edu/~galles/visualization/ConnectedComponent.html">possible visualization</a>.</p>
+
+  <details name="hint">
+    <summary>Hints</summary>
+<p>- You can essentially implement the code of slides 14 and 15<br><br>
+- The first step is exactly the dfs of the topological sort of practical class #09 ([AED060])<br><br>
+- Careful: the code of slide 15 also <b>writes</b> the SCCs, because it calls <i>dfsVisit</i>, which prints the nodes. Here you should only return the number of SCCs, so use a dfs that does not print anything. Also, the method must be called <i>countSCCs</i> (not <i>kosaraju</i>)
+</details>
+
+  <br>
+
+  <hr>
+
+  <h2>Extra Exercises for Consolidating your knowledge <span style="color:DarkSlateBlue">[extra]</span></h2>
+
+    <p><big><b>5. Graph Diameter</b></big></p>
+
+  <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height="30"></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed068.html">[AED068] Graph Diameter</a>.<br>
+    <b>Desired time complexity:</b> \(\mathcal{O}(|V| \times (|V| + |E|))\) <i>(where <b>V</b> is the set of nodes and <b>E</b> is the set of edges)</i>
+  </p>
+
+  <p>Here you need to compute the diameter of a graph (defined in the lectures: <a href="../slides/9_graphs_intro_dfs.pdf">9 - Graphs: Introduction and Depth-First Search</a> <span style="color:#000055">[slide 15]</span>), to show you understood distances with BFS &#128515;</p>
+
+    <details name="hint">
+    <summary>Hints</summary>
+<p>- Just start a BFS from each node, and see what is the maximum distance to another node<br><br>
+- Be careful with the case where there is more than one connected component
+</details>
+
+  <br>
+
+  <hr>
+
+  <p><big><b>6. Reconstructing the path</b></big></p>
+
+  <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height="30"></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed069.html">[AED069] Shortest Path</a>.<br>
+    <b>Desired time complexity:</b> \(\mathcal{O}(|V| + |E|)\) <i>(where <b>V</b> is the set of nodes and <b>E</b> is the set of edges)</i>
+  </p>
+
+  <p>This exercise is an extension of [AED064] and is explained in the lecture slides: <a href="../slides/10_graphs_dfs_bfs.pdf">10 - Graphs: More DFS and Breadth-First Search</a> <span style="color:#000055">[slide 26]</span>. Be careful: when there is more than one shortest path, this problem asks for a specific one.</p>
+
+        <details name="hint">
+        <summary>Hints</summary>
+<p>- Keep an extra attribute in each node to store its predecessor; update it each time you reach a new node (if <i>w</i> was reached from <i>u</i>, then <i>w</i>.pred = <i>u</i>)<br><br>
+- Be careful with the lexicographically smaller path: you must update the predecessor if a "smaller" node gives the same distance to a node, even if that node was already visited<br><br>
+- The method returns the path as a list, so instead of printing it (as <i>printPath</i> does in slide 26) you can build it from the end with <i>push_front</i>
+</details>
+
+  <br>
+
+  <hr>
+
+  <p><big><b>7. Multiple Source BFS</b></big></p>
+
+  <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height="30"></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed070.html">[AED070] Ash Cloud</a>.<br>
+    <b>Desired time complexity:</b> \(\mathcal{O}(R \times C)\) <i>(where <b>R</b> is the number of rows and <b>C</b> the number of columns)</i>
+  </p>
+
+  <p>This is the problem discussed in the lectures: <a href="../slides/10_graphs_dfs_bfs.pdf">10 - Graphs: More DFS and Breadth-First Search</a> <span style="color:#000055">[slides 29 to 32]</span>. Slide 32 shows the multi-source BFS itself. Can you complete it into a full program (reading the grid and computing the answer)?</p>
+
+        <details name="hint">
+        <summary>Hints</summary>
+<p>- Start the BFS at the same time on all the clouds (all of them in the queue at the beginning, with distance 0)<br><br>
+- Then, over all the airports, output the smallest distance (the first airport to be reached) and the largest one (the last one)
+</details>
+
+  <br>
+
+  <hr>
+
+  <p><big><b>8. Listing the Strongly Connected Components</b></big></p>
+
+  <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height="30"></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed071.html">[AED071] Listing Strongly Connected Components</a>.<br>
+    <b>Desired time complexity:</b> \(\mathcal{O}(|V| + |E|)\) <i>(where <b>V</b> is the set of nodes and <b>E</b> is the set of edges)</i>
+  </p>
+
+  <p>This exercise is simply an extension of [AED067] in which you also need to return the components themselves.</p>
+
+        <details name="hint">
+        <summary>Hints</summary>
+<p>- You can use Kosaraju's algorithm, exactly as in [AED067]: each dfs of the third step visits exactly one SCC<br><br>
+- Instead of printing the nodes, insert them into a set for the current SCC
+</details>
+
+  <br>
+
+  <hr>
+
+  <p><big><b>9. BFS on an implicit graph</b></big></p>
+
+  <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height="30"></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed072.html">[AED072] Magic Squares</a>.</p>
+
+  <p>This problem was discussed in the lectures: <a href="../slides/10_graphs_dfs_bfs.pdf">10 - Graphs: More DFS and Breadth-First Search</a> <span style="color:#000055">[slides 33 and 34]</span>. The graph is implicit and is never stored: the nodes are the boards and the neighbors of a board are the boards obtained with moves A, B and C. The main difficulty is representing the boards and keeping the visited ones.</p>
+
+        <details name="hint">
+        <summary>Hints</summary>
+<p>- A board can be represented for instance by a <i>string</i> or an <i>int</i> with its 8 numbers<br><br>
+- To know which boards were already visited (and their distance), you can use a <i>map</i> or a <i>set</i> (practical class #08)<br><br>
+- To output the moves, keep for each board how you reached it (the previous board and the move), as with the predecessors of [AED069]<br><br>
+- If the BFS always tries the moves in the order A, B, C, the first sequence that reaches a board is the lexicographically smallest of the shortest ones
+</details>
+
+  <br>
+
+  <hr>
+
+  <h2>Challenge Exercises <span style="color:DarkRed">[challenge]</span></h2>
+
+  <p>The main idea of the challenge problems is to give you the opportunity of improving your problem solving abilities.</p>
+
+   <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height=30 ></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed073.html">[AED073] Critical Substations</a>.</p>
+
+  <p>For this class, the problem involves... graphs! (of course &#128513;) Be careful with the limits: an efficient solution is needed.</p>
+
+  <p>Since this is a challenge, I will not give you any hints, but if you are stuck just contact @PedroRibeiro on Discord. Feel free to also contact @PedroRibeiro to discuss your accepted solution.</p>
+
+  <p>Happy coding! &#128522;</p>
+
+<hr>
+<p class="footer">Pedro Ribeiro & Ana Paula Tomás (DCC/FCUP) / Last Update: <b><script language="Javascript">document.write(document.lastModified )</script></b></p>
+</body>
+
+</html>

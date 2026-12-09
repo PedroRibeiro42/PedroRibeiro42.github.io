@@ -77,3 +77,6 @@ details > p {
 details[open] > summary {
   background-color: #ccf;
 }
+
+/* Mooshak logo at the start of an exercise: keep the next line of text below the image */
+p > a:has(> img[src="mooshak.gif"]) {display: inline-block; border-bottom: none;}

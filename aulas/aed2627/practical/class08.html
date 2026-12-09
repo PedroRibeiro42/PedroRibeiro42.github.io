@@ -1,0 +1,305 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+	<title>Practical Class #08 - Balanced Binary Search Trees</title>
+	<link rel="StyleSheet" href="practical.css" type="text/css">
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+	<meta http-equiv="content-type" content="text/html;charset=utf-8" />
+</head>
+
+<body>
+
+  <h3><a href="../index.html">Algorithms and Data Structures 2026/2027</a> (L.EIC011) - DCC/FCUP & DEI/FEUP</h3>
+  <h1>Practical Class #08 - Balanced Binary Search Trees<br>
+    <small><small>(16/11 to 20/11)</small></small>
+  </h1>
+
+  <hr>
+
+<h2>Lectures Content <a href="../material.html#slides"><img height="30" src="../images/lecture_slides.png" border="0"></a></h2>
+
+  <p>This class is about <b>binary search trees</b> and their <b>balanced</b> versions. It is therefore convenient that you know what was discussed on the lectures:
+    <ul>
+      <li><a href="../material.html#slides">Slides: 8 - Balanced Binary Search Trees</a>
+    </ul>
+
+  <p>The main exercises for this class involve the usage of the STL classes <a href="https://en.cppreference.com/w/cpp/container/set">set</a>, <a href="https://en.cppreference.com/w/cpp/container/multiset">multiset</a>, <a href="https://en.cppreference.com/w/cpp/container/map">map</a> and <a href="https://en.cppreference.com/w/cpp/container/multimap">multimap</a>, which are implemented with balanced binary search trees (see slide 58). In the extra exercises you will have the opportunity to work with a low level implementation of binary search trees.</p>
+
+    <hr>
+
+  <h2>Implementation Content <a href="https://mooshak.dcc.fc.up.pt/~aed"><img height="30" src="mooshak.gif" border="0"></a></h2>
+
+  <p>This class includes the following implementation exercises available on <a href="https://mooshak.dcc.fc.up.pt/~aed/">Mooshak</a>:
+
+  <ul>
+    <li><a class="important" href="../problems/aed047.html">[AED047] Sticker Collection</a> <span style="color:DarkGreen">(main exercises)</span>
+    <li><a class="important" href="../problems/aed048.html">[AED048] Pokemon Battle</a> <span style="color:DarkGreen">(main exercises)</span>
+    <li><a class="important" href="../problems/aed049.html">[AED049] Life Moments</a> <span style="color:DarkGreen">(main exercises)</span>
+    <li><a class="important" href="../problems/aed050.html">[AED050] Movie Reviews</a> <span style="color:DarkGreen">(main exercises)</span>
+    <li><a class="important" href="../problems/aed051.html">[AED051] Cool Sequences</a> <span style="color:DarkSlateBlue">(extra exercises)</span>
+    <li><a class="important" href="../problems/aed052.html">[AED052] Node Balance</a> <span style="color:DarkSlateBlue">(extra exercises)</span>
+    <li><a class="important" href="../problems/aed053.html">[AED053] Is this an AVL Tree?</a> <span style="color:DarkSlateBlue">(extra exercises)</span>
+    <li><a class="important" href="../problems/aed054.html">[AED054] Rotating a Tree</a> <span style="color:DarkSlateBlue">(extra exercises)</span>
+    <li><a class="important" href="../problems/aed055.html">[AED055] Traffic Lights</a> <span style="color:DarkRed">(challenge exercises)</span>
+  </ul>
+
+  <hr>
+
+  <p><big><b>1. Understanding sets and multisets</b></big><br>
+    <i>(the goal of this exercise is for you to understand what a set and a multiset are)</i></p>
+
+  <p>Start by downloading the <a class="code" href="set_example.cpp">set_example.cpp</a> file. Open it in your editor, understand it and then compile and execute it. You should have the following output:</p>
+
+<pre class="shell">s.size() = 5
+ms.size() = 8
+s: 2 3 4 5 8
+ms: 2 2 3 4 4 5 8 8
+it = s.begin(); it = 2
+it++; it = 3
+it--; it = 2
+it = s.end(); it--; it = 8
+rit = s.rbegin(); rit = 8
+rit++; rit = 5
+is 5 in s? yes
+is 6 in s? no
+after removing 5, s.size() = 4
+after removing 5 again, s.size() = 4</pre>
+
+  <p>Have a look at the <a href="https://en.cppreference.com/w/cpp/container/set">set</a> and <a href="https://en.cppreference.com/w/cpp/container/multiset">multiset</a> documentation to see all available methods and their complexity. Because sets are implemented as balanced binary search trees (usually a red-black tree in current C++ compilers), most of the methods depend on the height of the tree and have logarithmic complexity.</p>
+
+  <p>To make sure you understood sets, try some new calls. For instance:</p>
+
+    <ul>
+      <li>Can you create a set of a different type?
+      <li>Can you traverse all the values in reverse order?
+      <li>Can you erase with an iterator? And with a range of iterators?
+      <li>What does <i>lower_bound</i> do? Try it out to check if it matches your expectations.
+    </ul>
+
+  <hr>
+
+  <p><big><b>2. A first problem with sets</b></big></p>
+
+  <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height="30"></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed047.html">[AED047] Sticker Collection</a>.<br>
+    <b>Desired time complexity:</b> \(\mathcal{O}(N \log N)\) <i>(where <b>N</b> = \(C+B\) is the total number of stickers)</i>
+  </p>
+
+  <p>Can you think of how to use sets to solve this problem?</p>
+
+      <details name="hint">
+        <summary>Hints</summary>
+<p>- Take all the initial stickers in the collection and put them in a set<br><br>
+- Read the stickers in the bag and check if they are already in the collection: if yes, do nothing; if not, add them to another set containing the new stickers<br><br>
+- Print the values in the set with the new stickers (they will already come in the desired order)
+</details>
+
+      <br>
+
+  <hr>
+
+  <p><big><b>3. Simulating a game</b></big></p>
+
+  <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height="30"></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed048.html">[AED048] Pokemon Battle</a>.<br>
+    <b>Desired time complexity:</b> \(\mathcal{O}(N \log N)\) <i>(where <b>N</b> = \(A+B\) is the total number of cards)</i>  </p>
+
+  <p>Can you think of how to use sets to solve this problem?</p>
+
+  <details name="hint">
+        <summary>Hints</summary>
+<p>- Keep a multiset for the cards of each player (there might exist repeated values)<br><br>
+- To simulate a round, use an iterator to the element before <i>end()</i> to obtain the highest value card of each player<br>
+&nbsp; &nbsp; . remove both cards using <i>erase()</i> (with the iterator, so that only one copy is removed)<br>
+&nbsp; &nbsp; . check if a card is higher than the other and (re)add it to the multiset of its player (with the updated energy)<br><br>
+- Stop when (at least) one of the multisets is empty, and print the output accordingly
+</details>
+
+  <p>Why is \(\mathcal{O}(N \log N)\) the right complexity? In each round at least one card leaves the battle, so there are at most \(N\) rounds. Each round only does a constant number of multiset operations, each taking \(\mathcal{O}(\log N)\) time.</p>
+
+  <p>Before moving on, compare the two problems you have just solved. AED047 could also be solved with a sorted vector and binary search (as in class #03), because the whole collection is known before the bag is checked. Could you do the same in AED048? There the cards change while the game goes on, and keeping a vector sorted after each insertion or removal takes \(\mathcal{O}(N)\) time. This is where balanced binary search trees are useful: a sorted collection that can keep changing, with each operation taking \(\mathcal{O}(\log N)\) time.</p>
+
+<hr>
+
+  <p><big><b>4. Understanding maps</b></big><br>
+    <i>(the goal of this exercise is for you to understand what a map is)</i></p>
+
+  <p>Start by downloading the <a class="code" href="map_example.cpp">map_example.cpp</a> file. Open it in your editor, understand it and then compile and execute it. You should have the following output:</p>
+
+<pre class="shell">John -> 42
+Sarah -> 31
+Tom -> 56
+is Sarah in m? yes
+is Bob in m? no
+Value of Sarah? 31
+Value of Kim? 0
+After erasing Sarah and changing the value of Tom:
+John -> 42
+Kim -> 0
+Tom -> 20</pre>
+
+  <p>Have a look at the <a href="https://en.cppreference.com/w/cpp/container/map">map</a> and <a href="https://en.cppreference.com/w/cpp/container/multimap">multimap</a> documentation to see all available methods and their complexity. Because maps are implemented as balanced binary search trees (usually a red-black tree in current C++ compilers), most of the methods depend on the height of the tree and have logarithmic complexity.</p>
+
+  <p>To make sure you understood maps and multimaps, try some new calls. For instance:</p>
+
+    <ul>
+      <li>Can you create a map with a different type for the key and/or the value?
+      <li>What is the difference when using a multimap? Try it out to check if it matches your expectations.
+      <li>Can you erase all the elements within a range of keys? And can you remove all elements from a map?
+      <li>What does <i>lower_bound</i> do?
+    </ul>
+
+  <hr>
+
+  <p><big><b>5. Your first problem with maps</b></big></p>
+
+  <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height="30"></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed049.html">[AED049] Life Moments</a>.<br>
+    <b>Desired time complexity:</b> \(\mathcal{O}(N \log N)\) <i>(where <b>N</b> is the number of events)</i>
+  </p>
+
+  <p>Can you think of how to use maps to solve this problem?</p>
+
+        <details name="hint">
+        <summary>Hints</summary>
+<p>- Keep a map&lt;int, int&gt; that uses an event id as the key and the position of its last occurrence as the value<br><br>
+- Each time you read a new event you just need to check your map:<br>
+&nbsp; &nbsp; . If the event is already there, just print the value (which is the last position)<br>
+&nbsp; &nbsp; . If not, then print -1<br><br>
+- After printing, update the position of the current event
+</details>
+
+  <br>
+
+  <hr>
+
+    <p><big><b>6. Movie review statistics</b></big></p>
+
+  <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height="30"></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed050.html">[AED050] Movie Reviews</a>.<br>
+    <b>Desired time complexity:</b> \(\mathcal{O}(N \log N)\) <i>(where <b>N</b> is the number of movie reviews)</i>
+  </p>
+
+  <p>Can you think of how to use maps to solve this problem?</p>
+
+  <details name="hint">
+    <summary>Hints</summary>
+ <p>- You need a map with the movie name as the key and more than one value associated with it, right?<br>
+&nbsp; &nbsp; . You need to know how many reviews it has<br>
+&nbsp; &nbsp; . You need to know how many of those are positive<br><br>
+- One way to do this is to use a map&lt;string, pair&lt;int, int&gt;&gt;, or you could also use a struct or class to represent a movie<br><br>
+- With the right data structure, you only need to keep updating it as you read the input and, in the end, print what is asked
+</details>
+
+  <br>
+
+  <hr>
+
+  <h2>Extra Exercises for Consolidating your knowledge <span style="color:DarkSlateBlue">[extra]</span></h2>
+
+
+  <p><big><b>7. Cool problem?</b></big></p>
+
+  <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height="30"></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed051.html">[AED051] Cool Sequences</a>.<br>
+    <b>Desired time complexity:</b> \(\mathcal{O}(N \log N)\) <i>(where <b>N</b> is the number of elements in the sequence)</i>
+  </p>
+
+      <details name="hint">
+        <summary>Hints</summary>
+<p>- Can you do one problem without hints? How do sets and/or maps fit in this problem?
+</details>
+
+
+  <br>
+
+  <p><big><b>8. The inner side of a binary search tree</b></big></p>
+
+  <p>Start by having a look at the <span class="code">BSTree&lt;T&gt;</span> class (<a href="binarySearchTree.html">see code</a> | <a href="binarySearchTree.h">download code</a>), which implements the generic (unbalanced) binary search tree that was shown in the lectures (slides 14 to 19), with methods to insert and remove values, to check if a value exists, to write a preorder traversal with N for the null nodes (the same serialization you used in the previous class), and to compute the number of nodes and the height of the tree.</p>
+
+  <p>In exercises 8a to 8c you will be adding methods to this class, just like you did with the <span class="code">BTree&lt;T&gt;</span> class in the previous class: add the requested method at the end of the class (but before the closing bracket), together with any recursive helper it needs. <b>You only need to submit the <span class="code">binarySearchTree.h</span> file!</b></p>
+
+  <p>If you want to test the method on your computer, you can copy the tester code from the problem statement (use the Copy button above it) to a file on your computer, compile it and use the example input to see if the results are as expected. Note that in these problems the trees are built by inserting the values one by one, in the given order, so it is easy to create new inputs if you want to make further tests.</p>
+
+  <p>As in the previous class, methods that do not change the tree should be <span class="code">const</span>, and the problem statements say so when this applies.</p>
+
+  <ol type="a">
+
+    <li><b>Node balance</b>
+
+  <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height="30"></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed052.html">[AED052] Node Balance</a>.<br>
+    <b>Desired time complexity:</b> \(\mathcal{O}(N)\) <i>(where <b>N</b> is the number of nodes in the tree)</i>
+  </p>
+
+      <details name="hint">
+        <summary>Hints</summary>
+<p>- You just need to find the node (similar to <i>contains</i>) and when you are there... you can even reuse the <i>height</i> method you already have &#128578; Can you see how?
+</p>
+     </details>
+
+    <li><b>Checking the balance of all nodes</b>
+
+  <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height="30"></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed053.html">[AED053] Is this an AVL Tree?</a>.<br>
+    <b>Desired time complexity:</b> \(\mathcal{O}(N^2)\) <i>(where <b>N</b> is the number of nodes in the tree)<br>
+    Although Mooshak does not enforce it, as a bonus, could you implement this exercise in \(\mathcal{O}(N)\)?</i>
+  </p>
+
+  <p>Recall the definition of an AVL tree from the lectures (slide 29): for each node, the heights of the left and right subtrees differ by at most one unit.</p>
+
+      <details name="hint">
+        <summary>Hints</summary>
+<p>- You just need to traverse all the nodes... and in each one of them compute its balance (as in the previous exercise)<br><br>
+- Because computing the balance of a node takes linear time on the number of nodes in the subtrees below it, the entire method will take quadratic time<br><br>
+- To do better you need to traverse the tree just once... can you do it by yourself? &#128578;
+</p>
+     </details>
+
+
+    <li><b>Implementing a rotation</b>
+
+  <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height="30"></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed054.html">[AED054] Rotating a Tree</a>.<br>
+    <b>Desired time complexity:</b> \(\mathcal{O}(h)\) <i>(where <b>h</b> is the height of the tree)</i>
+  </p>
+
+  <p>Rotations were introduced in the lectures (slides 27 and 28) as the basic tool for rebalancing a tree.</p>
+
+      <details name="hint">
+        <summary>Hints</summary>
+<p>- Just find the node and then implement the rotation<br><br>
+- Because you do not have a parent pointer, the best option might be to return the changed subtree, so that the parent only needs to update its child according to your changes (just like <i>insert</i> and <i>remove</i> do). Can you see how? &#128578;
+</p>
+     </details>
+
+
+    <li><b>Implementing AVL trees</b>
+
+  <p>If you feel like experimenting more, you can go ahead and actually implement AVL trees. Start with insertion (you already have "almost" all the basic pieces, and you can even test whether you maintain the invariant by calling your <span class="code">isAVL()</span> method). Note that for a really efficient implementation, the insertion, removal and search operations must always take logarithmic time.</p>
+
+  </ol>
+
+      <br>
+
+  <hr>
+
+  <h2>Challenge Exercises <span style="color:DarkRed">[challenge]</span></h2>
+
+  <p>The main idea of the challenge problems is to give you the opportunity of improving your problem solving abilities.</p>
+
+   <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height=30 ></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed055.html">[AED055] Traffic Lights</a>.</p>
+
+  <p>For this class, the problem is at its essence from the <a href="https://cses.fi/problemset/">CSES problem set</a>, a very interesting resource of problems (that also has an online judge).</p>
+
+  <p>Since this is a challenge, I will not give you any hints, but if you are stuck just contact @PedroRibeiro on Discord. Feel free to also contact @PedroRibeiro to discuss your accepted solution.</p>
+
+  <p>Happy coding! &#128522;</p>
+
+<hr>
+<p class="footer">Pedro Ribeiro & Ana Paula Tomás (DCC/FCUP) / Last Update: <b><script language="Javascript">document.write(document.lastModified )</script></b></p>
+</body>
+
+</html>

@@ -1,0 +1,32 @@
+<!-- HTML generated using hilite.me --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%"><span style="color: #888888">// -------------------------------------------------------------</span>
+<span style="color: #888888">// Algorithms and Data Structures 2026/2027 - LEIC (FCUP/FEUP)</span>
+<span style="color: #888888">// http://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/</span>
+<span style="color: #888888">// -------------------------------------------------------------</span>
+<span style="color: #888888">// An example on how to use the provided max heap class</span>
+<span style="color: #888888">// Last update: 06/12/2026</span>
+<span style="color: #888888">// -------------------------------------------------------------</span>
+
+<span style="color: #557799">#include</span> <span style="color: #888888">&lt;iostream&gt;</span><span style="color: #557799"></span>
+<span style="color: #557799">#include</span> <span style="color: #888888">&quot;maxHeap.h&quot;</span><span style="color: #557799"></span>
+
+<span style="color: #333399; font-weight: bold">int</span> <span style="color: #0066BB; font-weight: bold">main</span>() {
+
+  <span style="color: #888888">// Create an empty max heap of integers with capacity for 100 integers</span>
+  <span style="color: #888888">// -1 is returned when there are no elements to return</span>
+  MaxHeap<span style="color: #333333">&lt;</span><span style="color: #333399; font-weight: bold">int</span><span style="color: #333333">&gt;</span> h(<span style="color: #0000DD; font-weight: bold">100</span>, <span style="color: #333333">-</span><span style="color: #0000DD; font-weight: bold">1</span>);
+
+  <span style="color: #888888">// Insert 10 elements in the heap and print the maximum:</span>
+  <span style="color: #008800; font-weight: bold">auto</span> v <span style="color: #333333">=</span> {<span style="color: #0000DD; font-weight: bold">61</span>,<span style="color: #0000DD; font-weight: bold">83</span>,<span style="color: #0000DD; font-weight: bold">17</span>,<span style="color: #0000DD; font-weight: bold">42</span>,<span style="color: #0000DD; font-weight: bold">71</span>,<span style="color: #0000DD; font-weight: bold">37</span>,<span style="color: #0000DD; font-weight: bold">23</span>,<span style="color: #0000DD; font-weight: bold">9</span>,<span style="color: #0000DD; font-weight: bold">53</span>,<span style="color: #0000DD; font-weight: bold">91</span>};
+  <span style="color: #008800; font-weight: bold">for</span> (<span style="color: #008800; font-weight: bold">auto</span> <span style="color: #997700; font-weight: bold">x</span> : v) h.insert(x);
+  std<span style="color: #333333">::</span>cout <span style="color: #333333">&lt;&lt;</span> <span style="background-color: #fff0f0">&quot;h.max() = &quot;</span> <span style="color: #333333">&lt;&lt;</span> h.max() <span style="color: #333333">&lt;&lt;</span> std<span style="color: #333333">::</span>endl;
+
+  <span style="color: #888888">// Remove all elements one by one until the heap is empty</span>
+  <span style="color: #008800; font-weight: bold">while</span> (<span style="color: #333333">!</span>h.isEmpty()) std<span style="color: #333333">::</span>cout <span style="color: #333333">&lt;&lt;</span> h.removeMax() <span style="color: #333333">&lt;&lt;</span> <span style="background-color: #fff0f0">&quot; &quot;</span>;
+  std<span style="color: #333333">::</span>cout <span style="color: #333333">&lt;&lt;</span> std<span style="color: #333333">::</span>endl;
+
+  <span style="color: #888888">// If the heap is empty, the &quot;none&quot; element is returned (-1)</span>
+  std<span style="color: #333333">::</span>cout <span style="color: #333333">&lt;&lt;</span> <span style="background-color: #fff0f0">&quot;h.max() = &quot;</span> <span style="color: #333333">&lt;&lt;</span> h.max() <span style="color: #333333">&lt;&lt;</span> std<span style="color: #333333">::</span>endl;
+
+  <span style="color: #008800; font-weight: bold">return</span> <span style="color: #0000DD; font-weight: bold">0</span>;
+}
+</pre></div>

@@ -1,0 +1,342 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+
+<html>
+<head>
+	<title>Practical Class #09 - Introduction to Graphs + DFS</title>
+	<link rel="StyleSheet" href="practical.css" type="text/css">
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+	<meta http-equiv="content-type" content="text/html;charset=utf-8" />
+</head>
+
+<body>
+
+  <h3><a href="../index.html">Algorithms and Data Structures 2026/2027</a> (L.EIC011) - DCC/FCUP & DEI/FEUP</h3>
+  <h1>Practical Class #09 - Introduction to Graphs + DFS<br>
+    <small><small>(23/11 to 27/11)</small></small>
+  </h1>
+
+  <hr>
+
+<h2>Lectures Content <a href="../material.html#slides"><img height="30" src="../images/lecture_slides.png" border="0"></a></h2>
+
+  <p>This class is about <b>graphs</b> and essential uses of <b>DFS</b> (depth-first search). It is therefore convenient that you know what was discussed on the lectures:
+    <ul>
+      <li><a href="../slides/9_graphs_intro_dfs.pdf">Slides: 9 - Graphs: Introduction and Depth-First Search</a>
+    </ul>
+
+  <p>The exercises for this class involve a simple graph class and adding new methods to it (there is no graph implementation in the C++ standard library). You will also have some exercises where the graph is not explicit.</p>
+
+    <hr>
+
+  <h2>Implementation Content <a href="https://mooshak.dcc.fc.up.pt/~aed"><img height="30" src="mooshak.gif" border="0"></a></h2>
+
+  <p>This class includes the following implementation exercises available on <a href="https://mooshak.dcc.fc.up.pt/~aed/">Mooshak</a>:
+
+  <ul>
+    <li><a class="important" href="../problems/aed056.html">[AED056] Node Degree</a> <span style="color:DarkGreen">(main exercises)</span>
+    <li><a class="important" href="../problems/aed057.html">[AED057] Node Weighted Degree</a> <span style="color:DarkGreen">(main exercises)</span>
+    <li><a class="important" href="../problems/aed058.html">[AED058] Number of Connected Components</a> <span style="color:DarkGreen">(main exercises)</span>
+    <li><a class="important" href="../problems/aed059.html">[AED059] Largest Component</a> <span style="color:DarkGreen">(main exercises)</span>
+    <li><a class="important" href="../problems/aed060.html">[AED060] Topological Sort</a> <span style="color:DarkGreen">(main exercises)</span>
+    <li><a class="important" href="../problems/aed061.html">[AED061] Bipartite Graphs</a> <span style="color:DarkSlateBlue">(extra exercises)</span>
+    <li><a class="important" href="../problems/aed062.html">[AED062] Counting Cells</a> <span style="color:DarkSlateBlue">(extra exercises)</span>
+    <li><a class="important" href="../problems/aed063.html">[AED063] Slash Maze</a> <span style="color:DarkRed">(challenge exercises)</span>
+  </ul>
+
+  <hr>
+
+  <p><big><b>1. A graph implementation</b></big><br>
+    <i>(the goal of this exercise is for you to understand the simple and lightweight graph implementation that was discussed on the lectures, slides 32 to 36)</i></p>
+
+    <ol type="a">
+      <li><b>Graph - the code</b>
+
+        <p>Start by downloading the following two files: <a class="code" href="graph.h">graph.h</a> (see it in <a href="graph.html">html</a>) and <a class="code" href="testGraphs.cpp">testGraphs.cpp</a> (see it in <a href="testGraphs.html">html</a>).</p>
+
+        <p>Compile the code. The whole <span class="code">Graph</span> class is contained in the .h file, so you just need to compile <span class="code">testGraphs.cpp</span> (make sure both files are in the same directory, so that the line <span class="code">#include "graph.h"</span> finds the file it wants to include). If you are on a shell, you could for instance run <span class="shell">g++ -std=c++17 -Wall -o testGraphs testGraphs.cpp</span> to obtain an executable with the name <i>testGraphs</i>.</p>
+
+        <p>Have a look at the code in <span class="code">graph.h</span> to understand how the graph is stored (using <b>adjacency lists</b>):</p>
+
+        <ul>
+          <li>The <b>graph</b> itself has 3 attributes:
+            <ul>
+              <li class="small"><span class="code">int n</span> (number of nodes, which are numbered from 1 to n)</li>
+              <li class="small"><span class="code">bool hasDir</span> (<i>true</i> if the graph is directed, <i>false</i> otherwise)</li>
+              <li class="small"><span class="code">std::vector&lt;Node&gt; nodes</span> (the nodes of the graph; position 0 is not used)</li>
+            </ul>
+          <li>Each <b>node</b> is represented by a struct with 2 attributes:</li>
+          <ul>
+            <li class="small"><span class="code">std::list&lt;Edge&gt; adj</span> (the list of outgoing edges, to adjacent nodes)
+            <li class="small"><span class="code">bool visited</span> (whether the node has been visited in a graph traversal)
+          </ul>
+          <li>Each <b>edge</b> is represented by a struct with 2 attributes:</li>
+          <ul>
+            <li class="small"><span class="code">int dest</span> (the destination node)
+            <li class="small"><span class="code">int weight</span> (the weight of the edge)
+          </ul>
+        </ul>
+
+      <li><b>A first test</b>
+
+        <p>Download the file <a class="code" href="input_graph.txt">input_graph.txt</a>, the representation of a graph that can be read by calling the static method <span class="code">Graph::readGraph()</span>:</p>
+
+        <table border="0">
+          <tr>
+            <td valign="top">Calling <span class="code">Graph::readGraph()</span> <br>and giving the following as input:</td>
+            <td></td>
+            <td valign="top">Is "equivalent" to the following code:</td>
+            <td></td>
+            <td valign="top">Which corresponds to<br>the following graph:</td>
+          </tr>
+
+          <tr>
+            <td valign="top">
+<pre class="shell">9 undirected unweighted
+10
+1 2
+1 3
+1 4
+2 4
+3 4
+4 5
+4 6
+4 7
+5 8
+7 9
+</pre>
+            </td>
+            <td>&nbsp; &nbsp;</td>
+            <td valign="top">
+<pre class="code">
+Graph g(9, false); // create an undirected graph with 9 nodes
+g.addEdge(1, 2);   // assuming weight=1 (unweighted)
+g.addEdge(1, 3);
+g.addEdge(1, 4);
+g.addEdge(2, 4);
+g.addEdge(3, 4);
+g.addEdge(4, 5);
+g.addEdge(4, 6);
+g.addEdge(4, 7);
+g.addEdge(5, 8);
+g.addEdge(7, 9);
+</pre>
+            </td>
+            <td>&nbsp; &nbsp;</td>
+            <td valign="top">
+              <img src="examplegraph.png" width="120">
+            </td>
+          </tr>
+
+        </table>
+
+        <p>Now run the test code you compiled giving as input the file you downloaded (equivalent to writing its contents as the input):</p>
+
+        <p class="shell">./testGraphs &lt; input_graph.txt</p>
+
+        <p>You should obtain the following output:</p>
+
+<pre class="shell">dfs(1): 1 2 4 3 5 8 6 7 9
+bfs(1): 1 2 3 4 5 6 7 8 9</pre>
+
+<p>Have a look at each method being called in <span class="code">graph.h</span> to understand how the graph is implemented. For now you should completely understand the constructor, <span class="code">size()</span>, <span class="code">addEdge</span>, <span class="code">readGraph</span> (which is a static method) and <span class="code">clearVisited()</span>. DFS is exactly the version of the lectures (slides 40 and 41): <span class="code">dfs(v)</span> clears the visited marks and calls the recursive helper <span class="code">dfsVisit(v)</span>. It will be further explored in the exercises of this class. BFS will be explored in the next class (it is already given so that you have the full graph class that will be used in this course).</p>
+
+</ol>
+
+<hr>
+
+  <p><big><b>2. Your first Mooshak exercise with graphs</b></big></p>
+
+  <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height="30"></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed056.html">[AED056] Node Degree</a>.<br>
+    <b>Desired time complexity:</b> \(\mathcal{O}(1)\)
+  </p>
+
+  <p>In all the exercises of this class except the last two you will be adding methods to an existing class, so the idea is that you add the requested method at the end of the class (but before the closing brackets). <b>You only need to submit the <span class="code">graph.h</span> file!</b></p>
+
+  <p>If you want to test the method on your computer, you can copy the tester code from the problem statement (use the Copy button) to a file on your computer, compile it and use the example inputs to see if the results are as expected. Adding new inputs is easy, if you want to make further tests: you can simply give new graphs in the format shown before.</p>
+
+  <p>This problem asks you to return the number of outgoing edges of a node <i>v</i> and is essentially asking if you understood the graph data structure (it is as simple as it gets!).</p>
+
+      <details name="hint">
+        <summary>Hints</summary>
+<p>- You just need to return... the size of the adjacency list of node <i>v</i><br><br>
+- This can be easily done by simply returning <i>nodes[v].adj.size()</i>
+</details>
+
+      <br>
+
+  <hr>
+
+  <p><big><b>3. Traversing the edges of a node</b></big></p>
+
+  <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height="30"></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed057.html">[AED057] Node Weighted Degree</a>.<br>
+    <b>Desired time complexity:</b> \(\mathcal{O}(degree(v))\) <i>(where <b>v</b> is the node for which you are computing the weighted degree)</i>
+  </p>
+
+  <p>Here you just need to traverse the outgoing edges and sum their weights, showing you know how to traverse an adjacency list &#128578;</p>
+
+      <details name="hint">
+        <summary>Hints</summary>
+<p>- You just need to traverse <i>nodes[v].adj</i>, which is a list of edges<br><br>
+- Notice that each edge has two attributes and you want to sum only the weight
+</details>
+
+      <br>
+
+  <hr>
+
+  <p><big><b>4. Your first exercise with DFS in a graph</b></big></p>
+
+  <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height="30"></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed058.html">[AED058] Number of Connected Components</a>.<br>
+    <b>Desired time complexity:</b> \(\mathcal{O}(|V| + |E|)\) <i>(where <b>V</b> is the set of nodes and <b>E</b> is the set of edges)</i>
+  </p>
+
+  <p>This exercise is directly explained (and implemented) in the lecture slides: <a href="../slides/9_graphs_intro_dfs.pdf">9 - Graphs: Introduction and Depth-First Search</a> <span style="color:#000055">[slides 43 to 45]</span></p>
+
+  <p>If you want you can have a look at a <a href="https://www.cs.usfca.edu/~galles/visualization/DFS.html">DFS visualization</a>.</p>
+
+        <details name="hint">
+        <summary>Hints</summary>
+<p>- The solution is essentially in slide 45. Can you understand it?<br><br>
+- Each time you start a new dfs, you are on a new component and you visit all the nodes of that component<br><br>
+- Inside the loop, call <i>dfsVisit(v)</i> and not <i>dfs(v)</i>: <i>dfs(v)</i> clears the visited marks, so every node would look unvisited again (and you would count too many components)
+</details>
+
+  <br>
+
+  <hr>
+
+    <p><big><b>5. Counting nodes in a component</b></big></p>
+
+  <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height="30"></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed059.html">[AED059] Largest Component</a>.<br>
+    <b>Desired time complexity:</b> \(\mathcal{O}(|V| + |E|)\) <i>(where <b>V</b> is the set of nodes and <b>E</b> is the set of edges)</i>
+  </p>
+
+  <p>Here you need to show you understood the previous code. If yes, then this is pretty easy, right?</p>
+
+  <details name="hint">
+    <summary>Hints</summary>
+<p>- You can for instance create a new recursive dfs that returns the number of nodes it visits<br><br>
+- To implement this, you can do like in trees: you just add 1 + the node count of all recursive dfs calls<br><br>
+- After having this function, you just need to keep the largest size and update it after visiting each component
+</details>
+
+  <br>
+
+  <hr>
+
+    <p><big><b>6. Topological Sort</b></big></p>
+
+  <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height="30"></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed060.html">[AED060] Topological Sort</a>.<br>
+    <b>Desired time complexity:</b> \(\mathcal{O}(|V| + |E|)\) <i>(where <b>V</b> is the set of nodes and <b>E</b> is the set of edges)</i>
+  </p>
+
+  <p>This exercise asks you to understand the order of DFS and use it to your advantage.</p>
+
+  <p>A possible solution is directly explained in the lecture slides: <a href="../slides/9_graphs_intro_dfs.pdf">9 - Graphs: Introduction and Depth-First Search</a> <span style="color:#000055">[slides 48 to 51]</span>.</p>
+
+  <p>Do you understand why it works? Can you implement the idea in C++ using the graph class provided? Have a look at a <a href="https://www.cs.usfca.edu/~galles/visualization/TopoSortDFS.html">possible visualization</a>.</p>
+
+  <p>As an extra curiosity, this exercise uses a <i>special corrector</i> in Mooshak: instead of simply comparing your output with the "official output", it really reads it and checks if it is a valid topological order. &#128578;</p>
+
+  <p>There are other algorithms for this task. The lectures also show <b>Kahn's algorithm</b> (slides 52 to 54), which does not use DFS: it starts with the nodes with indegree 0 and removes their edges (see also this <a href="https://www.cs.usfca.edu/~galles/visualization/TopoSortIndegree.html">visualization</a>). It would also be accepted here. And if the graph had a cycle, Kahn's algorithm would notice it: the order would end with fewer than |V| nodes.</p>
+
+  <details name="hint">
+    <summary>Hints</summary>
+<p>- You can for instance create a new recursive dfs that receives an extra argument: the order you are building (passed by reference)<br><br>
+- The order can be the requested <i>list&lt;int&gt;</i><br><br>
+- When a recursive dfs call ends you can simply use <i>push_front</i> to put its node at the front of the order (everything reachable from it has already ended, so it is already in the order, after it)
+</details>
+
+  <br>
+
+  <hr>
+
+  <h2>Extra Exercises for Consolidating your knowledge <span style="color:DarkSlateBlue">[extra]</span></h2>
+
+
+  <p><big><b>7. Seeing if a graph is bipartite</b></big></p>
+
+  <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height="30"></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed061.html">[AED061] Bipartite Graphs</a>.<br>
+    <b>Desired time complexity:</b> \(\mathcal{O}(|V| + |E|)\) <i>(where <b>V</b> is the set of nodes and <b>E</b> is the set of edges)</i>
+  </p>
+
+  <p>Bipartite graphs were defined in the lectures (slide 20): the nodes can be divided into two disjoint sets <i>X</i> and <i>Y</i> such that every edge connects a node in <i>X</i> to a node in <i>Y</i>. This exercise has no algorithm in the slides, but it can be solved with DFS. The hints provide an algorithm, but try first to think a bit about the problem by yourself.</p>
+
+      <details name="hint">
+        <summary>Hints</summary>
+<p>- You can add a new attribute to the node struct, indicating its set (or "color"): for instance an <i>int</i>, with 0 meaning "not visited yet"<br><br>
+- A possible algorithm would be the following:<br>
+  &nbsp; &nbsp; . Start a dfs on node <i>v</i> and paint that node with color <i>c</i><br>
+  &nbsp; &nbsp; . for each neighbor <i>w</i> of <i>v</i>, if <i>w</i> was not visited, recursively call <i>dfs(w)</i> and paint it with the color different from <i>c</i><br>
+  &nbsp; &nbsp; . if <i>w</i> was already visited, check if its color is the same as <i>c</i>: if yes, then the graph cannot be bipartite<br>
+  &nbsp; &nbsp; . if we visit all nodes without any counterexample (two connected nodes of the same color) then the graph is bipartite<br><br>
+
+- Here is a visualization of this algorithm working on the first graph of the example input (which is bipartite):<br>
+&nbsp; &nbsp; . we start with <i>dfs(1)</i> and paint the node "red" (set <i>X</i>)<br>
+&nbsp; &nbsp; &nbsp; &nbsp; * this implies that to be bipartite, all its neighbors (2, 5 and 6) must be "green" (set <i>Y</i>)<br>
+&nbsp; &nbsp; . we make recursive calls to its neighbors and we start with <i>dfs(2)</i>, painting it "green"<br>
+&nbsp; &nbsp; &nbsp; &nbsp; * this implies that to be bipartite, all its neighbors (1 and 3) must be "red"<br>
+&nbsp; &nbsp; . (...)<br>
+&nbsp; &nbsp; . At the end we conclude that the graph is bipartite with sets <i>X</i> = {1,3,8} and <i>Y</i> = {2,4,5,6,7}<br>
+<br>
+<img src="bipartite_explained.png" width="700">
+      </details>
+
+  <br>
+
+  <hr>
+
+  <p><big><b>8. DFS on a 2D grid - an implicit graph</b></big></p>
+
+  <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height="30"></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed062.html">[AED062] Counting Cells</a>.<br>
+    <b>Desired time complexity:</b> \(\mathcal{O}(R \times C)\) <i>(where <b>R</b> is the number of rows and <b>C</b> the number of columns of the grid)</i>
+  </p>
+
+  <p>This is really just a graph problem asking for... the number of connected components and the size of the largest component &#128521;</p>
+
+  <p>The graph is not explicit (an <b>implicit graph</b>, as in the lectures, slides 46 and 47):</p>
+
+  <ul>
+    <li class="small"> The nodes are the positions of the grid</li>
+    <li class="small"> Each cell is adjacent to the <b>8</b> positions around it (in the lectures there were only 4: here the diagonals also count)</li>
+  </ul>
+
+  <p>You can either explicitly create a graph and solve the problem on it, or solve it directly on the grid (as in the flood fill of slide 47). We suggest solving it directly on the grid. In both cases this is a complete program, not a method of the class: if you use the graph class, remember to submit a single .cpp file to Mooshak (you can put the Graph code inside the submitted file).</p>
+
+  <p>The slides do not show how to read the grid. You can store it as a <span class="code">std::vector&lt;std::string&gt;</span>: read <i>R</i> and <i>C</i>, resize the vector to <i>R</i> and read each row with <span class="code">std::cin &gt;&gt; m[y]</span> (each row is a word with no spaces). Remember that the input has several cases, so the grid and the visited marks must be reset for each one.</p>
+
+      <details name="hint">
+        <summary>Hints</summary>
+<p>- Doing a DFS like this on a 2D grid is known as doing a <a href="https://en.wikipedia.org/wiki/Flood_fill">Flood Fill</a><br><br>
+- Can you do one exercise without more hints?
+</details>
+
+  <br>
+
+  <hr>
+
+  <h2>Challenge Exercises <span style="color:DarkRed">[challenge]</span></h2>
+
+  <p>The main idea of the challenge problems is to give you the opportunity of improving your problem solving abilities.</p>
+
+   <p><a href="https://mooshak.dcc.fc.up.pt/~aed"><img src="mooshak.gif" border="0" height=30 ></a><br>
+    For this exercise you will be solving the problem <a href="../problems/aed063.html">[AED063] Slash Maze</a>.</p>
+
+  <p>For this class, the problem involves... graphs! (of course &#128513;)</p>
+
+  <p>Since this is a challenge, I will not give you any hints, but if you are stuck just contact @PedroRibeiro on Discord. Feel free to also contact @PedroRibeiro to discuss your accepted solution.</p>
+
+  <p>Happy coding! &#128522;</p>
+
+<hr>
+<p class="footer">Pedro Ribeiro & Ana Paula Tomás (DCC/FCUP) / Last Update: <b><script language="Javascript">document.write(document.lastModified )</script></b></p>
+</body>
+
+</html>

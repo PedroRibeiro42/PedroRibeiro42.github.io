@@ -1,0 +1,143 @@
+<html>
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>[AED073] Critical Substations</title>
+    <script>
+      function copyExample(btn, id, label, done) {
+        var pre = document.getElementById(id);
+        var text = pre.textContent.replace(/^\n/, "");
+        function ok() { btn.textContent = done; setTimeout(function () { btn.textContent = label; }, 1500); }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(ok);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); ok(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      }
+    </script>
+  </head>
+
+<body>
+
+<p><b>[to understand the context of this problem, you should read the <a target="_blank" href="https://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/practical/class10.html">class #10 exercise sheet</a>]</b></p>
+
+<hr>
+
+<h2>[AED073] Critical Substations</h2>
+
+<p><img align="right" src="aed073.png">
+The regional electricity company manages a network of <b>substations</b> connected by <b>power lines</b>. The network was designed so that electricity can flow from any substation to any other, possibly through intermediate substations.</p>
+
+<p>Next year every substation will be shut down for one day for maintenance, one at a time. While a substation is off, so are all the power lines that reach it. Some substations are harmless to shut down: the rest of the network stays connected. Others are <b>critical</b>: without them, the network splits into several <b>islands</b> that can no longer exchange electricity, and each island needs its own emergency generator for that day.</p>
+
+<p>The <b>criticality</b> of a substation is the number of islands the network is split into while that substation is off (the substation itself does not count). A harmless substation has criticality 1.</p>
+
+<p>To plan the generators, the company wants the list of the <i>m</i> substations with the highest criticality.</p>
+
+<h3>The Problem</h3>
+
+<p>Given the network, your task is to compute the <b>criticality of every substation</b> and output the <b><i>m</i> most critical ones</b>.</p>
+
+<h3>Input</h3>
+
+<p>The first line of the input contains a number <b>N</b> indicating the number of cases to consider.</p>
+
+<p>Each case begins with a line with two integers, <b>n</b> and <b>m</b>: the number of substations (numbered from 1 to <b>n</b>) and the number of substations to output. Then comes a line with <b>E</b>, the number of power lines, followed by <b>E</b> lines, each with two integers <i>a</i> and <i>b</i>, indicating a power line between substations <i>a</i> and <i>b</i>.</p>
+
+<p>The network is connected, there is at most one power line between two substations, and no power line connects a substation to itself.</p>
+
+<h3>Output</h3>
+
+<p>For each case, the output should have <b>m</b> lines, each with two integers separated by a single space: a substation and its criticality. The lines must be sorted by criticality, from highest to lowest; substations with the same criticality are sorted by their number, from lowest to highest.</p>
+
+<h3>Constraints</h3>
+
+<p>The following limits are guaranteed in all the test cases that will be given to your program:</p>
+
+<table>
+      <tr>
+        <td>1 &le; <b>N</b> &le; 10</td>
+        <td>&nbsp; &nbsp; &nbsp;</td>
+        <td>Number of test cases</td>
+      </tr>
+      <tr>
+        <td>3 &le; <b>n</b> &le; 10&nbsp;000</td>
+        <td>&nbsp; &nbsp; &nbsp;</td>
+        <td>Number of substations</td>
+      </tr>
+      <tr>
+        <td>1 &le; <b>m</b> &le; <b>n</b></td>
+        <td>&nbsp; &nbsp; &nbsp;</td>
+        <td>Number of substations to output</td>
+      </tr>
+      <tr>
+        <td><b>n</b>-1 &le; <b>E</b> &le; 50&nbsp;000</td>
+        <td>&nbsp; &nbsp; &nbsp;</td>
+        <td>Number of power lines</td>
+      </tr>
+      <tr>
+        <td colspan="3">Each substation has at most 10 power lines</td>
+      </tr>
+    </table>
+
+<br>
+
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+  <tr bgcolor="#e2e2e2">
+    <td>Example Input <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_1', 'Copy', 'Copied!')">Copy</button></td>
+    <td>Example Output <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_1', 'Copy', 'Copied!')">Copy</button></td>
+  </tr>
+  <tr bgcolor="white">
+    <td valign="top">
+<pre id="ex_in_1">
+1
+8 4
+8
+1 5
+2 3
+3 4
+3 5
+4 6
+4 7
+4 8
+7 8
+</pre>
+    </td>
+    <td valign="top">
+<pre id="ex_out_1">
+3 3
+4 3
+5 2
+1 1
+</pre>
+    </td>
+  </tr>
+</table>
+
+<p><b>Explanation of Example Input</b></p>
+
+<p>The network of the example corresponds to the following figure (the critical substations show their criticality in red):</p>
+
+<p><img src="aed073_example.png" width="420"></p>
+
+<ul>
+  <li>Shutting down substation 3 leaves 3 islands: {1, 5}, {2} and {4, 6, 7, 8}
+  <li>Shutting down substation 4 leaves 3 islands: {1, 2, 3, 5}, {6} and {7, 8}
+  <li>Shutting down substation 5 leaves 2 islands: {1} and {2, 3, 4, 6, 7, 8}
+  <li>All the other substations have criticality 1; since only 4 substations are requested, from those only substation 1 (the one with the lowest number) is listed
+</ul>
+
+<br>
+     
+<hr size="2">
+<center><b>Algorithms and Data Structures (L.EIC011) 2026/2027</b><br>
+  DCC/FCUP & DEI/FEUP - University of Porto
+</center>
+<hr size="2">
+
+</body>
+
+</html>

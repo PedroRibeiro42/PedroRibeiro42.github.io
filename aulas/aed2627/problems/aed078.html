@@ -1,0 +1,185 @@
+<html>
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>[AED078] Fair Price</title>
+    <script>
+      function copyExample(btn, id, label, done) {
+        var pre = document.getElementById(id);
+        var text = pre.textContent.replace(/^\n/, "");
+        function ok() { btn.textContent = done; setTimeout(function () { btn.textContent = label; }, 1500); }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(ok);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); ok(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      }
+    </script>
+  </head>
+
+<body>
+
+<p><b>[to understand the context of this problem, you should read the <a target="_blank" href="https://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/practical/class11.html">class #11 exercise sheet</a>]</b></p>
+
+<hr>
+
+<h2>[AED078] Fair Price</h2>
+
+<p><img align="right" src="aed078.jpg">
+An online second-hand market wants to avoid both overpriced items and suspiciously cheap ones. Its solution is simple: buyers do not choose what to buy. Instead, each buyer gets the item with the <b>fair price</b>, which is the <b>median</b> of the prices of all the items currently on sale.</p>
+
+<p>The market works as follows:</p>
+
+<ul>
+  <li>At any time, a seller can put an item on sale, asking a certain price for it (an <b>offer</b>).</li>
+  <li>At any time, someone can ask the market for the current fair price (a <b>check</b>). This does not change anything on the market.</li>
+  <li>At any time, a buyer can make a <b>purchase</b>: the buyer gets the item with the fair price, pays that price, and the item leaves the market.</li>
+</ul>
+
+<p>If there are <i>k</i> items on sale, the fair price is the <b>&lceil;<i>k</i>/2&rceil;-th smallest price</b>. In other words, if we sort the prices in increasing order, when <i>k</i> is odd the fair price is the one exactly in the middle, and when <i>k</i> is even it is the smaller of the two prices in the middle (and not their average). For example:</p>
+
+<ul>
+  <li>With prices 30, 10 and 50 on sale (<i>k</i>=3), the sorted prices are 10, <b>30</b>, 50, and the fair price is 30.</li>
+  <li>With prices 30, 10, 50 and 20 on sale (<i>k</i>=4), the sorted prices are 10, <b>20</b>, 30, 50, and the fair price is 20.</li>
+</ul>
+
+<p>Several items can have the same price. In that case each one counts separately (for instance, with prices 5, 5 and 7 the fair price is 5, and after a purchase the prices on sale are 5 and 7).</p>
+
+<h3>The Problem</h3>
+
+<p>Given the events of the market, your task is to <b>output the fair price at each check and at each purchase</b>.</p>
+
+<h3>Input</h3>
+
+<p>The first line contains <b>N</b>, the number of events. This is followed by <b>N</b> lines, each describing one event, in the order in which they happen:</p>
+
+<ul>
+  <li>"<b>OFFER</b> <i>p</i>": a new item is put on sale with price <i>p</i> (a positive integer)</li>
+  <li>"<b>CHECK</b>": the market is asked for the current fair price</li>
+  <li>"<b>BUY</b>": a buyer buys the item with the fair price, which leaves the market</li>
+</ul>
+
+<p>It is guaranteed that when there is a check or a purchase there is at least one item on sale.</p>
+
+<h3>Output</h3>
+
+<p>The output should have one line for each <b>CHECK</b> and for each <b>BUY</b> of the input, in the same order, containing the fair price at that moment (for a purchase, this is the price paid by the buyer).</p>
+
+<h3>Constraints</h3>
+
+<p>The following limits are guaranteed in all the test cases that will be given to your program:</p>
+
+<table>
+      <tr>
+        <td>1 &le; <b>N</b> &le; 400&nbsp;000</td>
+        <td>&nbsp; &nbsp; &nbsp;</td>
+        <td>Number of events</td>
+      </tr>
+      <tr>
+        <td>1 &le; <i>p</i> &le; 1&nbsp;000&nbsp;000</td>
+        <td>&nbsp; &nbsp; &nbsp;</td>
+        <td>Price of each offer</td>
+      </tr>
+    </table>
+
+<br>
+
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+  <tr bgcolor="#e2e2e2">
+    <td>Example Input 1 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_1', 'Copy', 'Copied!')">Copy</button></td>
+    <td>Example Output 1 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_1', 'Copy', 'Copied!')">Copy</button></td>
+  </tr>
+  <tr bgcolor="white">
+    <td valign="top">
+<pre id="ex_in_1">
+9
+OFFER 30
+OFFER 10
+OFFER 50
+CHECK
+OFFER 20
+CHECK
+BUY
+BUY
+CHECK
+</pre>
+    </td>
+    <td valign="top">
+<pre id="ex_out_1">
+30
+20
+20
+30
+10
+</pre>
+    </td>
+  </tr>
+</table>
+
+<p><b>Explanation of Example Input 1</b></p>
+
+<ul>
+  <li>After the first three offers, the prices on sale are 10, <b>30</b>, 50: the first check gives 30.</li>
+  <li>After the offer of 20, the prices on sale are 10, <b>20</b>, 30, 50: the second check gives 20.</li>
+  <li>The first purchase is made at price 20, leaving 10, <b>30</b>, 50 on sale.</li>
+  <li>The second purchase is made at price 30, leaving <b>10</b>, 50 on sale.</li>
+  <li>The last check gives 10.</li>
+</ul>
+
+<br>
+
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+  <tr bgcolor="#e2e2e2">
+    <td>Example Input 2 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_2', 'Copy', 'Copied!')">Copy</button></td>
+    <td>Example Output 2 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_2', 'Copy', 'Copied!')">Copy</button></td>
+  </tr>
+  <tr bgcolor="white">
+    <td valign="top">
+<pre id="ex_in_2">
+9
+OFFER 5
+OFFER 5
+OFFER 7
+BUY
+BUY
+CHECK
+BUY
+OFFER 3
+CHECK
+</pre>
+    </td>
+    <td valign="top">
+<pre id="ex_out_2">
+5
+5
+7
+7
+3
+</pre>
+    </td>
+  </tr>
+</table>
+
+<p><b>Explanation of Example Input 2</b></p>
+
+<ul>
+  <li>The prices on sale are <b>5</b>, 5, 7: the first purchase is made at price 5, leaving <b>5</b>, 7 on sale.</li>
+  <li>The second purchase is made at price 5, leaving only <b>7</b> on sale.</li>
+  <li>The check gives 7, and the third purchase is also made at price 7, leaving the market empty.</li>
+  <li>After the offer of 3, the only price on sale is <b>3</b>, and the last check gives 3.</li>
+</ul>
+
+<br>
+     
+<hr size="2">
+<center><b>Algorithms and Data Structures (L.EIC011) 2026/2027</b><br>
+  DCC/FCUP & DEI/FEUP - University of Porto
+</center>
+<hr size="2">
+
+</body>
+
+</html>

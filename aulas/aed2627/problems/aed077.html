@@ -1,0 +1,211 @@
+<html>
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>[AED077] Space Tourism</title>
+    <script>
+      function copyExample(btn, id, label, done) {
+        var pre = document.getElementById(id);
+        var text = pre.textContent.replace(/^\n/, "");
+        function ok() { btn.textContent = done; setTimeout(function () { btn.textContent = label; }, 1500); }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(ok);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); ok(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      }
+    </script>
+  </head>
+
+<body>
+
+<p><b>[to understand the context of this problem, you should read the <a target="_blank" href="https://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/practical/class11.html">class #11 exercise sheet</a>]</b></p>
+
+<hr>
+  
+<h2>[AED077] Space Tourism</h2>
+
+<p><font color="#777777"><i>(this problem is an adaptation from an ONI'2007 national final problem)</i></font></p>
+
+<p><img align="right" src="aed077.jpg">
+Space tourism started in April 2001, when American businessman Dennis Tito became the first ever space tourist to travel to space aboard a Russian Soyuz spacecraft. During the period from 2001 to 2009, seven space tourists made flights aboard Soyuz spacecraft to the International Space Station. The publicized price was in the range of 20 to 25 million dollars per trip.</p>
+
+<p>Working at PAST (Portuguese Agency for Space Tourism), you're tasked with helping to do some market research. PAST is about to complete a small spacecraft capable of carrying just one space tourist, and they want to maximise their profit. The strategy they want to implement is very simple: when a client wants to travel, they tell PAST how much they are willing to pay per day in space and how many days they want. When the spacecraft is on Earth, PAST chooses the customer who pays the most per day of stay (if there are several customers paying the same maximum amount, the one who placed the order earliest should be chosen). After travelling for the requested time, the spacecraft returns to Earth and again chooses the customer who pays the most per day, and so on until everyone has been served. If, when the spacecraft arrives back on Earth, there are no customers to serve, it waits for someone's request to come in and serves them immediately.</p>
+
+<p>PAST wants to see if this strategy works, and is very interested to know how long each customer waits on our planet before being served.</p>
+
+<p>To better understand how the strategy works, take a look at this example:</p>
+
+<table bgcolor="black" cellpadding="2" cellspacing="1">
+
+<tr bgcolor="#cccccc">
+<th>Client Name</th>
+<th>Money it pays<br>(millions of dollars)</th>
+<th>Travel time (days, includes<br> going and returning)</th>
+<th>Time at which the<br>request arrived (days)</th>
+</tr>
+
+<tr bgcolor=white>
+<td align="center">Musk</td>
+<td align="center">100</td>
+<td align="center">20</td>
+<td align="center">5</td>
+</tr>
+
+<tr bgcolor=white>
+<td align="center">Bezos</td>
+<td align="center">300</td>
+<td align="center">10</td>
+<td align="center">10</td>
+</tr>
+
+<tr bgcolor=white>
+<td align="center">Zuckerberg</td>
+<td align="center">500</td>
+<td align="center">99</td>
+<td align="center">17</td>
+</tr>
+
+</table>
+
+<p>Imagine that the spacecraft starts operating on the day 6. At that time only Musk's order exists (it arrived on day 5). So Musk left with a waiting time of 1 day. The spacecraft takes him and takes 20 days to return, arriving on the 26th. By then, PAST already has Bezos' and Zuckerberg's orders in hand. It's Zuckerberg who pays more, so the spacecraft takes him, making him wait precisely 9 days. The journey takes 99 days and the spacecraft returns precisely on day 125 to serve Bezos, who has been waiting 115 days.</p>
+
+
+<h3>The Problem</h3>
+
+<p>Your task is to simulate the desired operating strategy and for a set of given orders, computing how long each customer is waiting to be served, taking into account the day the order arrived, how much money per day they were willing to pay and how long the journey was.</p>
+
+<h3>Input</h3>
+
+<p>The first line of input contains an integer <b>S</b>, indicating the day on which PAST starts operating the spacecraft.</p>
+
+<p>This is followed by a line with a single integer <b>N</b>, indicating the number of customers to be served.</p>
+
+<p>This is followed by <b>N</b> lines describing the customer offers, already sorted in increasing order of arrival (no two customer requests arrive on the same day). Each line has the following format: <tt>"NAME MONEY DURATION ARRIVAL_TIME"</tt></p>
+
+<ul>
+  <li>NAME is the customer's name (a word containing only letters and/or numbers)
+  <li>MONEY is an integer representing the amount of money the customer is willing to pay per day
+  <li>DURATION is an integer representing the duration of the journey
+  <li>ARRIVAL_TIME is an integer representing the day the order arrived
+</ul>
+
+<h3>Output</h3>
+
+<p>The output consists of <b>N</b> lines, one for each customer, describing how long each customer has waited to be served, in the format <tt>"NAME MONEY WAITING_TIME"</tt> (<tt>WAITING_TIME</tt> is an integer that tells you how many days the customer has waited).</p>
+
+<p>The list of customers should be sorted in descending order of the money paid per day (PAST is greedy and wants to know how long the <i>best</i> customers wait first). If there are several customers paying the same amount, the customer who arrived earliest should appear first in the output.</p>
+
+<h3>Constraints</h3>
+
+<p>The following limits are guaranteed in all the test cases that will be given to your program:</p>
+
+<table>
+  <tr>
+    <td>1 &le; <b>S</b> &le; 500&nbsp;000</td>
+    <td>&nbsp; &nbsp; &nbsp;</td>
+    <td>Day the spacecraft starts to operate</td>
+  </tr>
+  <tr>
+    <td>1 &le; <b>N</b> &le; 50&nbsp;000</td>
+    <td>&nbsp; &nbsp; &nbsp;</td>
+    <td>Number of clients</td>
+  </tr>
+  <tr>
+    <td>1 &le; <b>|NAME|</b> &le; 10</td>
+    <td>&nbsp; &nbsp; &nbsp;</td>
+    <td>Length of each client name</td>
+  </tr>
+  <tr>
+    <td>1 &le; <b>MONEY</b> &le; 5&nbsp;000</td>
+    <td>&nbsp; &nbsp; &nbsp;</td>
+    <td>Money each client offers to pay</td>
+  </tr>
+  <tr>
+    <td>1 &le; <b>DURATION</b> &le; 100</td>
+    <td>&nbsp; &nbsp; &nbsp;</td>
+    <td>Duration of each client journey</td>
+    </tr>
+  <tr>
+    <td>1 &le; <b>ARRIVAL_TIME</b> &le; 500&nbsp;000</td>
+    <td>&nbsp; &nbsp; &nbsp;</td>
+    <td>Day of arrival of a client order</td>
+  </tr>
+</table>
+
+<br>
+
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+  <tr bgcolor="#e2e2e2">
+    <td>Example Input 1 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_1', 'Copy', 'Copied!')">Copy</button></td>
+      <td>Example Output 1 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_1', 'Copy', 'Copied!')">Copy</button></td>
+  </tr>
+  <tr bgcolor="white">
+    <td valign="top">
+<pre id="ex_in_1">
+6
+3
+Musk 100 20 5
+Bezos 300 10 10
+Zuckerberg 500 99 17
+</pre>
+    </td>
+    <td valign="top">
+<pre id="ex_out_1">
+Zuckerberg 500 9
+Bezos 300 115
+Musk 100 1
+</pre>
+    </td>
+  </tr>
+</td>
+</table>
+
+<p><b>Explanation of Example Input 1</b></p>
+
+<p>The example input is explained in the problem statement.</p>
+
+<br>
+
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+  <tr bgcolor="#e2e2e2">
+    <td>Example Input 2 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_2', 'Copy', 'Copied!')">Copy</button></td>
+      <td>Example Output 2 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_2', 'Copy', 'Copied!')">Copy</button></td>
+  </tr>
+  <tr bgcolor="white">
+    <td valign="top">
+<pre id="ex_in_2">
+1
+4
+Manuel 200 3 3
+Joaquim 100 3 4
+Maria 150 3 5
+Conceicao 250 3 6
+</pre>
+    </td>
+    <td valign="top">
+<pre id="ex_out_2">
+Conceicao 250 0
+Manuel 200 0
+Maria 150 4
+Joaquim 100 8
+</pre>
+    </td>
+  </tr>
+</td>
+</table>
+
+<br>
+     
+<hr size="2">
+<center><b>Algorithms and Data Structures (L.EIC011) 2026/2027</b><br>
+  DCC/FCUP & DEI/FEUP - University of Porto
+</center>
+<hr size="2">
+
+</body>
+
+</html>

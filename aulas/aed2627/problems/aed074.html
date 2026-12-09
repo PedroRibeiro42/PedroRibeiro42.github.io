@@ -1,0 +1,149 @@
+<html>
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>[AED074] Is this a Heap?</title>
+    <script>
+      function copyExample(btn, id, label, done) {
+        var pre = document.getElementById(id);
+        var text = pre.textContent.replace(/^\n/, "");
+        function ok() { btn.textContent = done; setTimeout(function () { btn.textContent = label; }, 1500); }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(ok);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); ok(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      }
+    </script>
+  </head>
+
+<body>
+
+<p><b>[to understand the context of this problem, you should read the <a target="_blank" href="https://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/practical/class11.html">class #11 exercise sheet</a>]</b></p>
+
+<hr>
+  
+<h2>[AED074] Is this a Heap?</h2>
+
+<p><img align="right" src="aed074.jpg" width="300">
+Sam has just learned about heaps at his data structures and algorithms class. He knows that a <b>max heap</b> is a complete binary tree in which <b>each node is greater than or equal to its children</b>. The following figure illustrates one heap and two trees that are not heaps:</p>
+
+<p><img src="aed074_example.png" width="600"></p>
+
+<p>Sam also learned that the easiest and most compact way to represent a heap is to use an array that implicitly represents the tree:</p>
+
+<ul>
+  <li>The elements appear in the array in breadth-first order (from top to bottom, left to right).
+  <li>If we place the root at position 1, then:
+    <ul>
+      <li>The children of the node at position <i>i</i> are at positions <i>i*2</i> and <i>i*2+1</i>
+      <li>The parent of the node at position <i>i</i> is at position <i>i/2</i> (integer division)
+    </ul>
+</ul>
+
+<p>The following figure shows how an example heap would be represented as an array:</p>
+
+<p><img src="aed074_array.png" width="490"></p>
+
+<p>Sam was really fascinated with heaps and he learned that besides max heaps, there is also the notion of a <b>min heap</b>, which is similar to a max heap, with the exception that now each node should be <b>smaller</b> than or equal to its children.</p>
+
+<p>Now, Sam is really curious to see if, given any array, he can find whether it represents a min or max heap. Can you help him?</p>
+
+
+<h3>The Problem</h3>
+
+<p>Given a list of integer arrays, your task is to see if each of them represents a max heap, a min heap or neither.</p>
+
+
+<h3>Input</h3>
+
+<p>The first line of input contains an integer <b>N</b>, indicating the number of arrays to consider.</p>
+
+<p>The following <b>N</b> lines each describe one array, each one starting with an integer <b>L</b> representing the length of the array, followed by <b>L</b> integers <b>X<sub>1</sub></b>, <b>X<sub>2</sub></b>, ..., <b>X<sub>L</sub></b>, the values of the array.</p>
+
+<h3>Output</h3>
+
+<p>The output should contain <b>N</b> lines, one for each array, with the string:</p>
+
+<ul>
+  <li><tt>"max heap"</tt> if the array represents a max heap
+  <li><tt>"min heap"</tt> if the array represents a min heap
+  <li><tt>"max or min heap"</tt> if the array could represent a min or max heap
+  <li><tt>"none"</tt> if the array is not a max or min heap
+</ul>
+
+<h3>Constraints</h3>
+
+<p>The following limits are guaranteed in all the test cases that will be given to your program:</p>
+
+<table>
+  <tr>
+    <td>1 &le; <b>N</b> &le; 20</td>
+    <td>&nbsp; &nbsp; &nbsp;</td>
+    <td>Number of arrays</td>
+  </tr>
+  <tr>
+    <td>1 &le; <b>L</b> &le; 10&nbsp;000</td>
+    <td>&nbsp; &nbsp; &nbsp;</td>
+    <td>Length of each array</td>
+  </tr>
+  <tr>
+    <td>1 &le; <b>X<sub>i</sub></b> &le; 1&nbsp;000&nbsp;000</td>
+    <td>&nbsp; &nbsp; &nbsp;</td>
+    <td>Number in the array</td>
+  </tr>
+</table>
+
+<br>
+
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+  <tr bgcolor="#e2e2e2">
+    <td>Example Input <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_1', 'Copy', 'Copied!')">Copy</button></td>
+      <td>Example Output <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_1', 'Copy', 'Copied!')">Copy</button></td>
+  </tr>
+  <tr bgcolor="white">
+    <td valign="top">
+<pre id="ex_in_1">
+6
+10 12 10 8 7 5 4 6 1 3 2
+10 11 10 12 7 5 4 6 1 3 2
+10 12 10 8 7 2 4 6 1 3 5
+7 8 5 6 5 4 1 6
+3 1 3 2
+3 2 2 2
+</pre>
+    </td>
+    <td valign="top">
+<pre id="ex_out_1">
+max heap
+none
+none
+max heap
+min heap
+max or min heap
+</pre>
+    </td>
+  </tr>
+</td>
+</table>
+
+<p><b>Explanation of Example Input</b></p>
+
+<p>The 6 arrays of the input correspond to the following 6 binary trees:</p>
+
+<p><img src="aed074_explanation.png" width="800"></p>
+
+<br>
+     
+<hr size="2">
+<center><b>Algorithms and Data Structures (L.EIC011) 2026/2027</b><br>
+  DCC/FCUP & DEI/FEUP - University of Porto
+</center>
+<hr size="2">
+
+</body>
+
+</html>

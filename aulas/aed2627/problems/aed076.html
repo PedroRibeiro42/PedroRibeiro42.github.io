@@ -1,0 +1,134 @@
+<html>
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>[AED076] Highest Bidder</title>
+    <script>
+      function copyExample(btn, id, label, done) {
+        var pre = document.getElementById(id);
+        var text = pre.textContent.replace(/^\n/, "");
+        function ok() { btn.textContent = done; setTimeout(function () { btn.textContent = label; }, 1500); }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(ok);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); ok(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      }
+    </script>
+  </head>
+
+<body>
+
+<p><b>[to understand the context of this problem, you should read the <a target="_blank" href="https://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/practical/class11.html">class #11 exercise sheet</a>]</b></p>
+
+<hr>
+  
+<h2>[AED076] Highest Bidder</h2>
+
+<p><img align="right" src="aed076.png">
+  Your company runs an auction of rare Pokémon cards. The auction works as follows:</p>
+
+<ul>
+<li>At any time a buyer can make a purchase offer, specifying the price at which they want to buy a card.
+<li>At any time, a seller can decide to sell their card, and will sell it to the highest bidder.
+</ul>
+
+<p>An example of an auction would be as follows:</p>
+
+<ul>
+  <li>John bids 20€.
+  <li>Mary bids 35€.
+  <li>Rachel bids 15€.
+  <li>Someone decides to sell. Faced with the 3 bids on the table (John, Mary and Rachel), the card is sold to Mary for 35€, who gets the card and is therefore no longer interested in buying more cards.
+  <li>Sarah makes an offer of 42€.
+  <li>Someone decides to sell. Faced with the 3 offers on the table (John, Rachel and Sarah), the card is sold to Sarah for 42€.
+  <li>Someone decides to sell. Faced with the 2 bids on the table (John and Rachel), the card is sold to John for 20€. 
+</ul>
+
+<h3>The Problem</h3>
+
+<p>Given the events of an auction, your task is to find out the buyer for each of the sold cards.</p>
+  
+<h3>Input</h3>
+
+<p>The first line contains <b>N</b>, the number of events. This is followed by <b>N</b> lines, each of which describes an event, containing <tt>"SALE"</tt> if someone has decided to sell a card, or <tt>"OFFER name<sub>i</sub> price<sub>i</sub>"</tt> if it's an offer to buy a card for price<sub>i</sub> by person name<sub>i</sub> (the name is a letter only string and the price is an integer).</p>
+
+<p>It is guaranteed that all person names are different.</p>
+
+<h3>Output</h3>
+
+<p>The output should be made up of as many lines as there are occurrences of the word <tt>SALE</tt> in the input. On each of these lines, which come in the order of the sales, should be the price and the name of the buyer of the respective sale, separated by a space.</p>
+
+<p>It is guaranteed that when someone wants to sell there is always at least one offer and that there are no ties (there is always someone with a maximum price).</p>
+
+<h3>Constraints</h3>
+
+<p>The following limits are guaranteed in all the test cases that will be given to your program:</p>
+
+<table>
+  <tr>
+    <td>1 &le; <b>N</b> &le; 100&nbsp;000</td>
+    <td>&nbsp; &nbsp; &nbsp;</td>
+    <td>Number of events</td>
+  </tr>
+  <tr>
+    <td>1 &le; <b>|name<sub>i</sub>|</b> &le; 20</td>
+    <td>&nbsp; &nbsp; &nbsp;</td>
+    <td>Length of each name</td>
+  </tr>
+  <tr>
+    <td>1 &le; <b>price<sub>i</sub></b> &le; 1&nbsp;000&nbsp;000</td>
+    <td>&nbsp; &nbsp; &nbsp;</td>
+    <td>Offer prices</td>
+  </tr>
+</table>
+
+<br>
+
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+  <tr bgcolor="#e2e2e2">
+    <td>Example Input <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_1', 'Copy', 'Copied!')">Copy</button></td>
+      <td>Example Output <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_1', 'Copy', 'Copied!')">Copy</button></td>
+  </tr>
+  <tr bgcolor="white">
+    <td valign="top">
+<pre id="ex_in_1">
+7
+OFFER John 20
+OFFER Mary 35
+OFFER Rachel 15
+SALE
+OFFER Sarah 42
+SALE
+SALE
+</pre>
+    </td>
+    <td valign="top">
+<pre id="ex_out_1">
+35 Mary
+42 Sarah
+20 John
+</pre>
+    </td>
+  </tr>
+</td>
+</table>
+
+<p><b>Explanation of Example Input</b></p>
+
+<p>The example input is explained in the problem statement.</p>
+
+<br>
+     
+<hr size="2">
+<center><b>Algorithms and Data Structures (L.EIC011) 2026/2027</b><br>
+  DCC/FCUP & DEI/FEUP - University of Porto
+</center>
+<hr size="2">
+
+</body>
+
+</html>

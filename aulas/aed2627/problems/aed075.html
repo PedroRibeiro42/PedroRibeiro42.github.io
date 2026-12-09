@@ -1,0 +1,148 @@
+<html>
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>[AED075] Rope Connections</title>
+    <script>
+      function copyExample(btn, id, label, done) {
+        var pre = document.getElementById(id);
+        var text = pre.textContent.replace(/^\n/, "");
+        function ok() { btn.textContent = done; setTimeout(function () { btn.textContent = label; }, 1500); }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(ok);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); ok(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      }
+    </script>
+  </head>
+
+<body>
+
+<p><b>[to understand the context of this problem, you should read the <a target="_blank" href="https://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/practical/class11.html">class #11 exercise sheet</a>]</b></p>
+
+<hr>
+  
+<h2>[AED075] Rope Connections</h2>
+
+<p><img align="right" src="aed075.png">
+  Leo has <b>N</b> ropes of different lengths and he wants to tie them all into a single big rope. The cost to connect two ropes is equal to the sum of their lengths. Of course Leo wants to connect all the ropes with the minimum cost possible!</p>
+
+<p>For example, suppose we have 4 ropes of lengths 7, 3, 5, and 1:</p>
+<ul>
+  <li>One (not optimal) solution would be to combine the ropes of lengths 7 and 3 for a rope of length 10, then combine this new length 10 rope with the length 5 rope for a rope of length 15, then combine the rope of length 15 with the rope of length 1 for a final rope of length 16. The total cost would be 10 + 15 + 16 = 41.</li>
+  <li>If he first combines ropes 1 and 3 he will form a rope of length 4. Then he could combine this one with the rope of length 5 to form a rope of length 9. He could combine this rope with the rope of length 7 to form a final rope of length 16. The total cost would be 4+9+16=29 (which is the minimum cost for this case).
+</ul>
+
+<p>Can you help Leo discover how to connect the ropes in the general case?</p>
+  
+
+<h3>The Problem</h3>
+
+<p>Given a list of <b>N</b> lengths of ropes, your task is to compute the minimum cost possible to form a single large rope assuming the cost to connect two ropes is equal to the sum of their lengths.</p>
+
+
+<h3>Input</h3>
+
+<p>The first line of input contains an integer <b>N</b>, indicating the number of ropes to consider.</p>
+
+<p>The second line contains <b>N</b> integers <b>L<sub>1</sub></b>, <b>L<sub>2</sub></b>, ..., <b>L<sub>N</sub></b>, the lengths of the ropes (note that some lengths might be equal).</p>
+
+<h3>Output</h3>
+
+<p>The output should be a line containing the minimum possible cost to join all the ropes into a single rope.</p>
+
+<h3>Constraints</h3>
+
+<p>The following limits are guaranteed in all the test cases that will be given to your program:</p>
+
+<table>
+  <tr>
+    <td>1 &le; <b>N</b> &le; 100&nbsp;000</td>
+    <td>&nbsp; &nbsp; &nbsp;</td>
+    <td>Number of ropes</td>
+  </tr>
+  <tr>
+    <td>1 &le; <b>L<sub>i</sub></b> &le; 1&nbsp;000</td>
+    <td>&nbsp; &nbsp; &nbsp;</td>
+    <td>Length of each rope</td>
+  </tr>
+</table>
+
+<br>
+
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+  <tr bgcolor="#e2e2e2">
+    <td>Example Input 1 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_1', 'Copy', 'Copied!')">Copy</button></td>
+      <td>Example Output 1 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_1', 'Copy', 'Copied!')">Copy</button></td>
+  </tr>
+  <tr bgcolor="white">
+    <td valign="top">
+<pre id="ex_in_1">
+4
+7 3 5 1
+</pre>
+    </td>
+    <td valign="top">
+<pre id="ex_out_1">
+29
+</pre>
+    </td>
+  </tr>
+</td>
+</table>
+
+<p><b>Explanation of Example Input 1</b></p>
+
+<p>This example is explained in the problem statement.</p>
+
+<br>
+
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+  <tr bgcolor="#e2e2e2">
+    <td>Example Input 2 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_2', 'Copy', 'Copied!')">Copy</button></td>
+      <td>Example Output 2 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_2', 'Copy', 'Copied!')">Copy</button></td>
+  </tr>
+  <tr bgcolor="white">
+    <td valign="top">
+<pre id="ex_in_2">
+5
+18 2 2 2 2
+</pre>
+    </td>
+    <td valign="top">
+<pre id="ex_out_2">
+42
+</pre>
+    </td>
+  </tr>
+</td>
+</table>
+
+<p><b>Explanation of Example Input 2</b></p>
+
+<p>One way to obtain cost 42 would be:</p>
+
+<ul>
+  <li>Join a rope of length 2 with a rope of length 2 (with a cost of 4) | now Leo has 4 ropes with the following lengths: 18,2,2,4
+  <li>Join a rope of length 2 with a rope of length 2 (with a cost of 4) | now Leo has 3 ropes with the following lengths: 18,4,4
+  <li>Join a rope of length 4 with a rope of length 4 (with a cost of 8) | now Leo has 2 ropes with the following lengths: 18,8
+  <li>Join a rope of length 18 with a rope of length 8 (with a cost of 26) | now Leo has 1 final rope of length 26
+</ul>
+
+<p>The total cost is 4+4+8+26=42.</p>
+
+<br>
+     
+<hr size="2">
+<center><b>Algorithms and Data Structures (L.EIC011) 2026/2027</b><br>
+  DCC/FCUP & DEI/FEUP - University of Porto
+</center>
+<hr size="2">
+
+</body>
+
+</html>

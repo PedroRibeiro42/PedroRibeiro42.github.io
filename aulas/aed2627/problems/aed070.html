@@ -1,0 +1,130 @@
+<html>
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>[AED070] Ash Cloud</title>
+    <script>
+      function copyExample(btn, id, label, done) {
+        var pre = document.getElementById(id);
+        var text = pre.textContent.replace(/^\n/, "");
+        function ok() { btn.textContent = done; setTimeout(function () { btn.textContent = label; }, 1500); }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(ok);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); ok(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      }
+    </script>
+  </head>
+
+<body>
+
+<p><b>[to understand the context of this problem, you should read the <a target="_blank" href="https://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/practical/class10.html">class #10 exercise sheet</a>]</b></p>
+
+<hr>
+  
+<h2>[AED070] Ash Cloud</h2>
+
+<p><font color="#777777"><i>(this problem is an adaptation from an ONI'2010 qualification problem)</i></font></p>
+
+<p><img align="right" src="aed070.png">
+There is chaos at the airports! A volcano has just erupted, causing a cloud of ash that is spreading and preventing air traffic. The governments of the affected countries are very worried and want to know when the ash cloud will hit their airports.</p>
+
+<p>They have access to a satellite map detailing the current situation. The map is a grid divided into smaller cells. Given the situation under analysis, only three types of cells are distinguished: cloud (indicating that this sector of the map is currently covered by an ash cloud), airport (letter 'A', indicating that this sector of the map contains an airport) and all others (which currently have neither a cloud nor an airport). An example of a map is shown in the following figure (in the figures, a gray cloud is a cell with ash and a plane is an airport, the letter 'A' in the input):
+
+<p><img src="aed070_map.png" width="282"></p>
+
+<p>As time goes by, the situation gets worse. In fact, for every day that passes, the cloud expands by one cell horizontally and vertically. In other words, at the end of a day, all the cells that were adjacent (vertically or horizontally) to a cell with a cloud will also contain clouds. The figure below illustrates the evolution of the situation after two days:</p>
+
+<p><img src="aed070_days.png" width="770"></p>
+
+<p>In order to properly prepare contingency plans, the governments need to know two things: how many days will pass before at least one airport is covered by the ash cloud, and in how many days from now will all the airports be covered by the ash cloud. You have to help!</p>
+
+<h3>The Problem</h3>
+
+<p>Given a grid of <b>R</b> rows by <b>C</b> columns showing the current position of the cloud and the airports, your task is to find out <b>N<sub>min</sub></b>, the number of days until the first airport is under the ash cloud, and <b>N<sub>max</sub></b>, the number of days until all the airports are covered in ash.</p>
+  
+<h3>Input</h3>
+
+<p>The first line of the input contains two integers <b>R</b> and <b>C</b>, separated by a space, indicating respectively the number of rows and columns of the map.</p>
+
+<p>This is followed by exactly <b>R</b> lines, each containing exactly <b>C</b> characters, describing the map. Each character can be:</p>
+
+<ul>
+  <li><b>'#'</b>, indicating that the cell currently has a cloud
+  <li><b>'A'</b>, indicating that the cell has an airport
+  <li><b>'.'</b>, indicating that the cell currently has neither a cloud nor an airport
+</ul>
+
+<p>There is always at least one cell with a cloud and one cell with an airport, but you shouldn't assume anything else about the other cells.</p>
+
+
+<h3>Output</h3>
+
+<p>The output should be a line containing two integers <b>N<sub>min</sub></b> and <b>N<sub>max</sub></b>, separated by a single space, indicating respectively the number of days until a first airport is covered by the cloud and the number of days until all airports are covered.</p>
+
+<h3>Constraints</h3>
+
+<p>The following limits are guaranteed in all the test cases that will be given to your program:</p>
+
+<table>
+  <tr>
+    <td>1 &le; <b>R, C</b> &le; 250</td>
+    <td>&nbsp; &nbsp; &nbsp;</td>
+    <td>Number of rows and columns</td>
+  </tr>
+</table>
+
+<br>
+     
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+  <tr bgcolor="#e2e2e2">
+    <td>Example Input <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_1', 'Copy', 'Copied!')">Copy</button></td>
+      <td>Example Output <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_1', 'Copy', 'Copied!')">Copy</button></td>
+  </tr>
+  <tr bgcolor="white">
+    <td valign="top">
+<pre id="ex_in_1">
+7 8
+..#...##
+.##.....
+###.A..A
+.#......
+.#....A.
+...A....
+........
+</pre>
+    </td>
+    <td valign="top">
+<pre id="ex_out_1">
+2 4
+</pre>
+    </td>
+  </tr>
+</td>
+</table>
+
+<p><b>Explanation of Example Input</b></p>
+
+<p>The input corresponds to the figure in the problem statement.</p>
+
+<p>It takes two days for the cloud to reach the first airport and four days for all airports to be covered.</p>
+
+<p>The following figure shows, for each cell, the number of days until it is covered by the ash cloud. The airports are reached after 2, 2, 3 and 4 days (the cells left blank are only covered after the last airport):</p>
+
+<p><img src="aed070_distances.png" width="300"></p>
+
+<br>
+     
+<hr size="2">
+<center><b>Algorithms and Data Structures (L.EIC011) 2026/2027</b><br>
+  DCC/FCUP & DEI/FEUP - University of Porto
+</center>
+<hr size="2">
+
+</body>
+
+</html>

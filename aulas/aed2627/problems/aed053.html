@@ -1,0 +1,154 @@
+<html>
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>[AED053] Is this an AVL Tree?</title>
+    <style>
+    .function {
+        color: black;
+        background: #eeeeee;
+        margin: 2px;
+        padding: 2px;
+        border: 1px dashed black;
+    }
+  </style>
+    <script>
+      function copyExample(btn, id, label, done) {
+        var pre = document.getElementById(id);
+        var text = pre.textContent.replace(/^\n/, "");
+        function ok() { btn.textContent = done; setTimeout(function () { btn.textContent = label; }, 1500); }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(ok);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); ok(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      }
+    </script>
+  </head>
+
+<body>
+
+<p><b>[to understand the context of this problem, you should read the <a target="_blank" href="https://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/practical/class08.html">class #08 exercise sheet</a>]</b></p>
+
+<hr>
+  
+<h2>[AED053] Is this an AVL Tree?</h2>
+
+<p style="color:red"><img align="right" src="aed053.jpg" width="300">
+In this problem you should only submit a <b>binarySearchTree.h</b> file with a self-containing definition of a class BSTree&lt;T&gt;</p>
+
+<h3>Base Code</h3>
+
+<p>
+  Use as a basis the class BSTree&lt;T&gt; (<a href="https://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/practical/binarySearchTree.html">see code</a> | <a href="https://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/practical/binarySearchTree.h">download code</a>) which implements a generic binary search tree that was explained in classes, with methods to insert and remove values, to check if a value exists, to write a preorder traversal with N for the null nodes, and to compute the number of nodes and the height of the tree.</p>
+
+<h3>The Problem</h3>
+
+<p>Add a new method <span class="function">bool isAVL() const</span> to the class. The method does not change the tree, so it should be <b>const</b> (as seen in the lectures). The function should <b>return <i>true</i> if the search tree is an AVL tree and <i>false</i> otherwise</b>. Recall that the tree is an AVL tree if it is a search tree and for all its nodes the (absolute) difference between the heights of the right and left branches is at most 1.</p>
+
+<p>You can be assured that the tree is a binary search tree, because it will be built using successive calls to the insert method.</p>
+
+<h3>Submission</h3>
+
+<p>You should submit the file <i>binarySearchTree.h</i> with the method <b>isAVL</b> added to BSTree&lt;T&gt; as requested (<b>and without removing any of the other existing methods</b>). You can however create additional methods, if you need them.</p>
+
+<p>Mooshak will use the following code to link to your class, read the inputs, build the trees and call your method, printing its result.</p>
+
+<div style="text-align:right; margin-bottom:0.3em"><button type="button" onclick="copyExample(this, 'tester_code', 'Copy', 'Copied!')">Copy</button></div>
+<!-- HTML generated using hilite.me --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre id="tester_code" style="margin: 0; line-height: 125%"><span style="color: #557799">#include &lt;iostream&gt;</span>
+<span style="color: #557799">#include &lt;string&gt;</span>
+
+<span style="color: #557799">#include &quot;binarySearchTree.h&quot;</span>
+
+<span style="color: #333399; font-weight: bold">int</span> <span style="color: #0066BB; font-weight: bold">main</span>() {
+  BSTree<span style="color: #333333">&lt;</span><span style="color: #333399; font-weight: bold">int</span><span style="color: #333333">&gt;</span> t;
+
+  <span style="color: #888888">// Read tree by inserting numbers</span>
+  <span style="color: #333399; font-weight: bold">int</span> n;
+  std<span style="color: #333333">::</span>cin <span style="color: #333333">&gt;&gt;</span> n;
+  <span style="color: #008800; font-weight: bold">for</span> (<span style="color: #333399; font-weight: bold">int</span> i<span style="color: #333333">=</span><span style="color: #0000DD; font-weight: bold">0</span>; i<span style="color: #333333">&lt;</span>n; i<span style="color: #333333">++</span>) {
+    <span style="color: #333399; font-weight: bold">int</span> x;
+    std<span style="color: #333333">::</span>cin <span style="color: #333333">&gt;&gt;</span> x;
+    t.insert(x);
+  }
+
+  <span style="color: #888888">// Call method to check if tree is an AVL Tree</span>
+  std<span style="color: #333333">::</span>cout <span style="color: #333333">&lt;&lt;</span> <span style="background-color: #fff0f0">&quot;t.isAVL() = &quot;</span> <span style="color: #333333">&lt;&lt;</span> (t.isAVL()<span style="color: #333333">?</span><span style="background-color: #fff0f0">&quot;true&quot;</span><span style="color: #333333">:</span><span style="background-color: #fff0f0">&quot;false&quot;</span>) <span style="color: #333333">&lt;&lt;</span> std<span style="color: #333333">::</span>endl;
+  
+  <span style="color: #008800; font-weight: bold">return</span> <span style="color: #0000DD; font-weight: bold">0</span>;
+}
+</pre></div>
+
+<br>
+
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+
+    <tr bgcolor="#e2e2e2">
+      <td>Example Input 1 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_1', 'Copy', 'Copied!')">Copy</button></td>
+      <td>Example Output 1 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_1', 'Copy', 'Copied!')">Copy</button></td>
+    </tr>
+    <tr bgcolor="white">
+      <td valign="top">
+<pre id="ex_in_1">8
+42 25 56 21 45 64 15 61
+</pre>
+      </td>
+      <td valign="top">
+<pre id="ex_out_1">
+t.isAVL() = false
+</pre>
+      </td>
+    </tr>
+    </table>
+
+<p><b>Explanation of Example Input 1</b></p>
+
+<p>The tree of the example input 1 corresponds to the following figure:</p>
+
+<p><img src="aed053_example1.png" width="220"></p>
+
+
+<br>
+
+
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+
+    <tr bgcolor="#e2e2e2">
+      <td>Example Input 2 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_2', 'Copy', 'Copied!')">Copy</button></td>
+      <td>Example Output 2 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_2', 'Copy', 'Copied!')">Copy</button></td>
+    </tr>
+    <tr bgcolor="white">
+      <td valign="top">
+<pre id="ex_in_2">8
+42 21 56 15 25 45 64 61
+</pre>
+      </td>
+      <td valign="top">
+<pre id="ex_out_2">
+t.isAVL() = true
+</pre>
+      </td>
+    </tr>
+    </table>
+
+<p><b>Explanation of Example Input 2</b></p>
+
+<p>The tree of the example input 2 corresponds to the following figure:</p>
+
+<p><img src="aed053_example2.png" width="240"></p>
+
+
+<br>
+
+<hr size="2">
+<center><b>Algorithms and Data Structures (L.EIC011) 2026/2027</b><br>
+  DCC/FCUP & DEI/FEUP - University of Porto
+</center>
+<hr size="2">
+
+</body>
+
+</html>

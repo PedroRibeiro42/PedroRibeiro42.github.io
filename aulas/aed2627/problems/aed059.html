@@ -1,0 +1,159 @@
+<html>
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>[AED059] Largest Component</title>
+    <style>
+    .function {
+        color: black;
+        background: #eeeeee;
+        margin: 2px;
+        padding: 2px;
+        border: 1px dashed black;
+    }
+  </style>
+    <script>
+      function copyExample(btn, id, label, done) {
+        var pre = document.getElementById(id);
+        var text = pre.textContent.replace(/^\n/, "");
+        function ok() { btn.textContent = done; setTimeout(function () { btn.textContent = label; }, 1500); }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(ok);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); ok(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      }
+    </script>
+  </head>
+
+<body>
+
+<p><b>[to understand the context of this problem, you should read the <a target="_blank" href="https://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/practical/class09.html">class #09 exercise sheet</a>]</b></p>
+
+<hr>
+  
+<h2>[AED059] Largest Component</h2>
+
+<p style="color:red"><img align="right" src="aed059.png" width="230">
+In this problem you should only submit a <b>graph.h</b> file with a self-contained definition of a class Graph.</p>
+
+<h3>Base Code</h3>
+
+<p>
+  Use as a basis the class Graph (<a href="https://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/practical/graph.html">see code</a> | <a href="https://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/practical/graph.h">download code</a>) which implements a graph (that can have directions and weights) using an adjacency list, assumes nodes are identified by integers between 1 and |V| and already has methods for adding an edge, reading a graph, clearing the visited marks and doing a basic DFS and a basic BFS.</p>
+
+<h3>The Problem</h3>
+
+<p>Add a new method <span class="function">int largestComponent()</span> to the class. If called on an undirected graph, the function should <b>return the largest size (number of nodes) of a connected component of the graph</b>. A connected component of an undirected graph is a connected subgraph that is not part of any larger connected subgraph. A connected subgraph is a set of vertices in the graph that are linked to each other by paths.</p>
+
+<p>All the input graphs will be <b>simple</b> (no self-loops or parallel edges), <b>unweighted</b> and <b>undirected</b>. It is guaranteed that |V|<=100 and |E|<=500.</p>
+
+<h3>Submission</h3>
+
+<p>You should submit the file <i>graph.h</i> with the method <b>largestComponent</b> added to Graph as requested (<b>and without removing any of the other existing methods</b>). You can however create additional methods and/or attribute variables, if you need them.</p>
+
+<p>Mooshak will use the following code to link to your class, read the inputs, build the graphs and call your method, printing its result.</p>
+
+<div style="text-align:right; margin-bottom:0.3em"><button type="button" onclick="copyExample(this, 'tester_code', 'Copy', 'Copied!')">Copy</button></div>
+<!-- HTML generated using hilite.me --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre id="tester_code" style="margin: 0; line-height: 125%"><span style="color: #557799">#include &lt;iostream&gt;</span>
+<span style="color: #557799">#include &quot;graph.h&quot;</span>
+
+<span style="color: #333399; font-weight: bold">int</span> <span style="color: #0066BB; font-weight: bold">main</span>() {
+
+  <span style="color: #888888">// Number of graphs to test</span>
+  <span style="color: #333399; font-weight: bold">int</span> n;
+  std<span style="color: #333333">::</span>cin <span style="color: #333333">&gt;&gt;</span> n;
+
+  <span style="color: #888888">// For each graph: read, call the method and delete graph at the end</span>
+  <span style="color: #008800; font-weight: bold">for</span> (<span style="color: #333399; font-weight: bold">int</span> i<span style="color: #333333">=</span><span style="color: #0000DD; font-weight: bold">1</span>; i<span style="color: #333333">&lt;=</span>n; i<span style="color: #333333">++</span>) {
+    Graph <span style="color: #333333">*</span>g <span style="color: #333333">=</span> Graph<span style="color: #333333">::</span>readGraph(); 
+    std<span style="color: #333333">::</span>cout <span style="color: #333333">&lt;&lt;</span> <span style="background-color: #fff0f0">&quot;Graph #&quot;</span> <span style="color: #333333">&lt;&lt;</span> i <span style="color: #333333">&lt;&lt;</span> <span style="background-color: #fff0f0">&quot;: largestComponent() = &quot;</span> <span style="color: #333333">&lt;&lt;</span> g<span style="color: #333333">-&gt;</span>largestComponent() <span style="color: #333333">&lt;&lt;</span> std<span style="color: #333333">::</span>endl;
+    <span style="color: #008800; font-weight: bold">delete</span> g;
+  }
+    
+  <span style="color: #008800; font-weight: bold">return</span> <span style="color: #0000DD; font-weight: bold">0</span>;
+}
+</pre></div>
+
+<br>
+
+
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+
+    <tr bgcolor="#e2e2e2">
+      <td>Example Input <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_1', 'Copy', 'Copied!')">Copy</button></td>
+      <td>Example Output <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_1', 'Copy', 'Copied!')">Copy</button></td>
+    </tr>
+    <tr bgcolor="white">
+      <td valign="top">
+<pre id="ex_in_1">
+2
+
+9 undirected unweighted
+7
+1 2
+1 3
+2 3
+4 5
+6 9
+7 6
+7 8
+
+12 undirected unweighted
+15
+1 2
+2 3
+3 4
+5 6
+1 8
+2 8
+3 8
+5 11
+5 12
+6 11
+6 12
+7 8
+9 8
+10 11
+12 11
+</pre>
+      </td>
+      <td valign="top">
+<pre id="ex_out_1">
+Graph #1: largestComponent() = 4
+Graph #2: largestComponent() = 7
+</pre>
+      </td>
+    </tr>
+    </table>
+
+<p><b>Explanation of Example Input</b></p>
+
+<p>The <b>first graph</b> of the example input corresponds to the following figure:</p>
+
+<p><img src="aed059_graph1.png" width="270"></p>
+
+<p>It has 3 components: {1,2,3}, {4,5} and {6,7,8,9}.<br>
+The largest (indicated in red) has 4 nodes: {6,7,8,9}</p>
+
+<p>The <b>second graph</b> of the example input corresponds to the following figure:</p>
+
+<p><img src="aed059_graph2.png" width="270"></p>
+
+<p>It has 2 components: {1,2,3,4,7,8,9} and  {5,6,10,11,12}.<br>
+The largest (indicated in red) has 7 nodes: {1,2,3,4,7,8,9}</p></p>
+
+<br>
+     
+<hr size="2">
+<center><b>Algorithms and Data Structures (L.EIC011) 2026/2027</b><br>
+  DCC/FCUP & DEI/FEUP - University of Porto
+</center>
+<hr size="2">
+
+</body>
+
+</html>

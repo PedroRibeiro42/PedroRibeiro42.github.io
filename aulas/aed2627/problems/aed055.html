@@ -1,0 +1,115 @@
+<html>
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>[AED055] Traffic Lights</title>
+    <script>
+      function copyExample(btn, id, label, done) {
+        var pre = document.getElementById(id);
+        var text = pre.textContent.replace(/^\n/, "");
+        function ok() { btn.textContent = done; setTimeout(function () { btn.textContent = label; }, 1500); }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(ok);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); ok(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      }
+    </script>
+  </head>
+
+<body>
+
+<p><b>[to understand the context of this problem, you should read the <a target="_blank" href="https://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/practical/class08.html">class #08 exercise sheet</a>]</b></p>
+
+<hr>
+  
+<h2>[AED055] Traffic Lights</h2>
+
+<p><small>This problem is an adapted Mooshak version of a <a target="_blank" href="https://cses.fi/problemset/task/1163">CSES problem</a>.</small></p>
+
+<p><img align="right" src="aed055.png" width="350">
+There is a street of length <b>X</b> whose positions are numbered 0, 1, ..., <b>X</b>. Initially there are no traffic lights, but <b>N</b> sets of traffic lights are added to the street one after another.</p>
+
+<h3>The Problem</h3>
+
+<p>Your task is to calculate the length of the longest passage without traffic lights after each addition.</p>
+
+<h3>Input</h3>
+
+<p>The first input line contains two integers <b>X</b> and <b>N</b>: the length of the street and the number of sets of traffic lights.</p>
+
+<p>Then, the next line contains <b>N</b> integers <b>P<sub>1</sub>, P<sub>2</sub>, ..., P<sub>N</sub></b>: the position of each set of traffic lights. Each position is distinct.</p>
+
+<h3>Output</h3>
+
+<p>Print the length of the longest passage without traffic lights after each addition. There should be a single space between each number in the output (but no space before the first number or after the last number).</p>
+
+<h3>Constraints</h3>
+
+<table>
+      <tr>
+        <td>1 &le; <b>X</b> &le; 10<sup>9</sup></td>
+        <td>&nbsp; &nbsp; &nbsp;</td>
+        <td>Length of the street</td>
+      </tr>
+      <tr>
+        <td>1 &le; <b>N</b> &le; 2 &times; 10<sup>5</sup></td>
+        <td>&nbsp; &nbsp; &nbsp;</td>
+        <td>Number of traffic lights</td>
+      </tr>
+      <tr>
+        <td>0 &lt; <b>P<sub>i</sub></b> &lt; <b>X</b></td>
+        <td>&nbsp; &nbsp; &nbsp;</td>
+        <td>Positions of traffic lights</td>
+      </tr>
+      </table>
+
+<br>
+
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+  <tr bgcolor="#e2e2e2">
+    <td>Example Input <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_1', 'Copy', 'Copied!')">Copy</button></td>
+    <td>Example Output <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_1', 'Copy', 'Copied!')">Copy</button></td>
+  </tr>
+  <tr bgcolor="white">
+    <td valign="top">
+      <pre id="ex_in_1">
+8 3
+3 6 2
+</pre>
+    </td>
+    <td valign="top">
+<pre id="ex_out_1">
+5 3 3
+</pre>
+    </td>
+  </tr>
+</td>
+</table>
+
+<p><b>Explanation of Example Input</b></p>
+
+<ul>
+  <li>After the first traffic light is added to position 3, the longest passage without traffic lights is [3,8], with length 5: <br>
+    <img src="aed055_1.png" width="300">
+  </li>
+  <li>After the second traffic light is added to position 6, the longest passage without traffic lights is [0,3] or [3,6], both with length 3: <br>
+  <img src="aed055_2.png" width="300"></p>
+
+<li>After the third traffic light is added to position 2, the longest passage without traffic lights is [3,6], with length 3: <br>
+  <img src="aed055_3.png" width="300"></p>
+
+<br>
+     
+<hr size="2">
+<center><b>Algorithms and Data Structures (L.EIC011) 2026/2027</b><br>
+  DCC/FCUP & DEI/FEUP - University of Porto
+</center>
+<hr size="2">
+
+</body>
+
+</html>

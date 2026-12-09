@@ -1,0 +1,197 @@
+<html>
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>[AED057] Node Weighted Degree</title>
+    <style>
+    .function {
+        color: black;
+        background: #eeeeee;
+        margin: 2px;
+        padding: 2px;
+        border: 1px dashed black;
+    }
+  </style>
+    <script>
+      function copyExample(btn, id, label, done) {
+        var pre = document.getElementById(id);
+        var text = pre.textContent.replace(/^\n/, "");
+        function ok() { btn.textContent = done; setTimeout(function () { btn.textContent = label; }, 1500); }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(ok);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); ok(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      }
+    </script>
+  </head>
+
+<body>
+
+<p><b>[to understand the context of this problem, you should read the <a target="_blank" href="https://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/practical/class09.html">class #09 exercise sheet</a>]</b></p>
+
+<hr>
+  
+<h2>[AED057] Node Weighted Degree</h2>
+
+<p style="color:red"><img align="right" src="aed057.png" width="220">
+In this problem you should only submit a <b>graph.h</b> file with a self-contained definition of a class Graph.</p>
+
+<h3>Base Code</h3>
+
+<p>
+  Use as a basis the class Graph (<a href="https://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/practical/graph.html">see code</a> | <a href="https://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/practical/graph.h">download code</a>) which implements a graph (that can have directions and weights) using an adjacency list, assumes nodes are identified by integers between 1 and |V| and already has methods for adding an edge, reading a graph, clearing the visited marks and doing a basic DFS and a basic BFS.</p>
+
+<h3>The Problem</h3>
+
+<p>Add a new method <span class="function">int weightedOutDegree(int v) const</span> to the class. The method does not change the graph, so it should be <b>const</b> (as in the previous classes). The function should <b>return the weighted outgoing degree of the node <i>v</i></b>, that is, the sum of the weights of the connections that have <i>v</i> as start node.</p>
+
+<p>All the input graphs will be <b>simple</b> (no self-loops or parallel edges) and <b>weighted</b>, but they can be <b>directed</b> or <b>undirected</b>. It is guaranteed that |V|<=100, |E|<=500 and all weights will be integers between 1 and 100.</p>
+
+<h3>Submission</h3>
+
+<p>You should submit the file <i>graph.h</i> with the method <b>weightedOutDegree</b> added to Graph as requested (<b>and without removing any of the other existing methods</b>). You can however create additional methods and/or attribute variables, if you need them.</p>
+
+<p>Mooshak will use the following code to link to your class, read the inputs, build the graphs and call your method, printing its result.</p>
+
+<div style="text-align:right; margin-bottom:0.3em"><button type="button" onclick="copyExample(this, 'tester_code', 'Copy', 'Copied!')">Copy</button></div>
+<!-- HTML generated using hilite.me --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre id="tester_code" style="margin: 0; line-height: 125%"><span style="color: #557799">#include &lt;iostream&gt;</span>
+<span style="color: #557799">#include &quot;graph.h&quot;</span>
+
+<span style="color: #333399; font-weight: bold">int</span> <span style="color: #0066BB; font-weight: bold">main</span>() {
+
+  <span style="color: #888888">// Read one input graph</span>
+  Graph <span style="color: #333333">*</span>g <span style="color: #333333">=</span> Graph<span style="color: #333333">::</span>readGraph();
+
+  <span style="color: #888888">// read q integer indicating nodes to ask for outDegree</span>
+  <span style="color: #333399; font-weight: bold">int</span> q;
+  std<span style="color: #333333">::</span>cin <span style="color: #333333">&gt;&gt;</span> q;
+  <span style="color: #008800; font-weight: bold">for</span> (<span style="color: #333399; font-weight: bold">int</span> i<span style="color: #333333">=</span><span style="color: #0000DD; font-weight: bold">0</span>; i<span style="color: #333333">&lt;</span>q; i<span style="color: #333333">++</span>) {
+    <span style="color: #333399; font-weight: bold">int</span> x;
+    std<span style="color: #333333">::</span>cin <span style="color: #333333">&gt;&gt;</span> x;
+    std<span style="color: #333333">::</span>cout <span style="color: #333333">&lt;&lt;</span> <span style="background-color: #fff0f0">&quot;g-&gt;weightedOutDegree(&quot;</span> <span style="color: #333333">&lt;&lt;</span> x <span style="color: #333333">&lt;&lt;</span> <span style="background-color: #fff0f0">&quot;) = &quot;</span> <span style="color: #333333">&lt;&lt;</span> g<span style="color: #333333">-&gt;</span>weightedOutDegree(x) <span style="color: #333333">&lt;&lt;</span> std<span style="color: #333333">::</span>endl;    
+  }
+  
+  <span style="color: #008800; font-weight: bold">delete</span> g;
+  
+  <span style="color: #008800; font-weight: bold">return</span> <span style="color: #0000DD; font-weight: bold">0</span>;
+}
+</pre></div>
+
+<br>
+
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+
+    <tr bgcolor="#e2e2e2">
+      <td>Example Input 1 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_1', 'Copy', 'Copied!')">Copy</button></td>
+      <td>Example Output 1 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_1', 'Copy', 'Copied!')">Copy</button></td>
+    </tr>
+    <tr bgcolor="white">
+      <td valign="top">
+<pre id="ex_in_1">
+9 undirected weighted
+10
+1 2 5
+1 3 4
+2 4 8
+3 4 7
+4 5 3
+5 6 5
+6 9 1
+5 7 9
+7 8 2
+9 8 42
+5
+1 4 9 5 8
+</pre>
+      </td>
+      <td valign="top">
+<pre id="ex_out_1">
+g->weightedOutDegree(1) = 9
+g->weightedOutDegree(4) = 18
+g->weightedOutDegree(9) = 43
+g->weightedOutDegree(5) = 17
+g->weightedOutDegree(8) = 44
+</pre>
+      </td>
+    </tr>
+    </table>
+
+<p><b>Explanation of Example Input 1</b></p>
+
+<p>The <i>Graph* g</i> of the example input 1 corresponds to the following figure:</p>
+
+<p><img src="aed057_graph1.png" width="270"></p>
+
+<ul>
+  <li><i>g->weightedOutDegree(1) = 9</i>, since node 1 has edges with costs 5 + 4
+  <li><i>g->weightedOutDegree(4) = 18</i>, since node 4 has edges with costs 8 + 7 + 3
+  <li><i>g->weightedOutDegree(9) = 43</i>, since node 9 has edges with costs 1 + 42
+  <li><i>g->weightedOutDegree(5) = 17</i>, since node 5 has edges with costs 3 + 5 + 9
+  <li><i>g->weightedOutDegree(8) = 44</i>, since node 8 has edges with costs 2 + 42
+</ul>
+
+<br>
+
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+
+    <tr bgcolor="#e2e2e2">
+      <td>Example Input 2 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_2', 'Copy', 'Copied!')">Copy</button></td>
+      <td>Example Output 2 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_2', 'Copy', 'Copied!')">Copy</button></td>
+    </tr>
+    <tr bgcolor="white">
+      <td valign="top">
+<pre id="ex_in_2">
+9 directed weighted
+8
+1 3 3
+2 1 2
+4 1 1
+5 4 1
+5 6 2
+6 7 2
+6 8 1
+8 7 3
+4
+6 4 2 3
+</pre>
+      </td>
+      <td valign="top">
+<pre id="ex_out_2">
+g->weightedOutDegree(6) = 3
+g->weightedOutDegree(4) = 1
+g->weightedOutDegree(2) = 2
+g->weightedOutDegree(3) = 0
+</pre>
+      </td>
+    </tr>
+    </table>
+
+<p><b>Explanation of Example Input 2</b></p>
+
+<p>The <i>Graph* g</i> of the example input 2 corresponds to the following figure:</p>
+
+<p><img src="aed057_graph2.png" width="270"></p>
+
+<ul>
+  <li><i>g->weightedOutDegree(6) = 3</i>, since node 6 has outgoing edges with costs 2 + 1
+  <li><i>g->weightedOutDegree(4) = 1</i>, since node 4 has one outgoing edge with cost 1
+  <li><i>g->weightedOutDegree(2) = 2</i>, since node 2 has one outgoing edge with cost 2
+  <li><i>g->weightedOutDegree(3) = 0</i>, since node 3 has no outgoing edges
+</ul>
+
+
+<br>
+     
+<hr size="2">
+<center><b>Algorithms and Data Structures (L.EIC011) 2026/2027</b><br>
+  DCC/FCUP & DEI/FEUP - University of Porto
+</center>
+<hr size="2">
+
+</body>
+
+</html>

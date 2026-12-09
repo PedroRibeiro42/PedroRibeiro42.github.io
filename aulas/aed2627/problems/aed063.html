@@ -1,0 +1,130 @@
+<html>
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>[AED063] Slash Maze</title>
+    <script>
+      function copyExample(btn, id, label, done) {
+        var pre = document.getElementById(id);
+        var text = pre.textContent.replace(/^\n/, "");
+        function ok() { btn.textContent = done; setTimeout(function () { btn.textContent = label; }, 1500); }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(ok);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); ok(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      }
+    </script>
+  </head>
+
+<body>
+
+<p><b>[to understand the context of this problem, you should read the <a target="_blank" href="https://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/practical/class09.html">class #09 exercise sheet</a>]</b></p>
+
+<hr>
+  
+<h2>[AED063] Slash Maze</h2>
+
+<p><small>This problem is an adapted Mooshak version of a <a target="_blank" href="https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&category=16&page=show_problem&problem=646">UVA Online Judge problem</a>.</small></p>
+
+<p><img align="right" src="aed063.png">
+By filling a rectangle with slashes (<b>/</b>) and backslashes (<b>\</b>), you can generate nice little mazes. The picture below is an example.</p>
+
+<p><img src="aed063_maze.png"></p>
+
+<p>As you can see, paths in the maze cannot branch, so the whole maze only contains cyclic paths and paths entering somewhere and leaving somewhere else. We are only interested in the cycles. In our example figure, there are two of them.</p>
+
+<h3>The Problem</h3>
+
+<p>Your task is to write a program that counts the cycles and finds the length of the longest one. The length is defined as the number of small squares the cycle consists of (the ones bordered by gray lines in the picture). In this example, the long cycle has length 16 and the short one length 4.</p>
+  
+<h3>Input</h3>
+
+<p>The first line of the input contains two numbers <b>R</b> and <b>C</b>, respectively the number of rows and columns of the maze.</p>
+
+<p><b>R</b> lines follow, each one with <b>C</b> characters, indicating the maze. Each of these characters will only be \ or /.</p>
+  
+<h3>Output</h3>
+
+<p>If there are no cycles on the input maze, output "no cycles". If there is at least one, output two numbers separated by a single space: the number of cycles and the size of the largest cycle.</p>
+
+<h3>Constraints</h3>
+
+<p>The following limits are guaranteed in all the test cases that will be given to your program:</p>
+
+<table>
+      <tr>
+        <td>1 &le; <b>R,C</b> &le;75</td>
+        <td>&nbsp; &nbsp; &nbsp;</td>
+        <td>Number of rows and columns</td>
+      </tr>
+    </table>
+
+<br>
+     
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+  <tr bgcolor="#e2e2e2">
+    <td>Example Input 1 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_1', 'Copy', 'Copied!')">Copy</button></td>
+      <td>Example Output 1 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_1', 'Copy', 'Copied!')">Copy</button></td>
+  </tr>
+  <tr bgcolor="white">
+    <td valign="top">
+<pre id="ex_in_1">
+4 6
+\//\\/
+\///\/
+//\\/\
+\/\///
+</pre>
+    </td>
+    <td valign="top">
+<pre id="ex_out_1">
+2 16
+</pre>
+    </td>
+  </tr>
+</td>
+</table>
+
+<br>
+
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+  <tr bgcolor="#e2e2e2">
+    <td>Example Input 2 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_2', 'Copy', 'Copied!')">Copy</button></td>
+      <td>Example Output 2 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_2', 'Copy', 'Copied!')">Copy</button></td>
+  </tr>
+  <tr bgcolor="white">
+    <td valign="top">
+<pre id="ex_in_2">
+3 3        
+///
+\//
+\\\
+</pre>
+    </td>
+    <td valign="top">
+<pre id="ex_out_2">
+no cycles
+</pre>
+    </td>
+  </tr>
+</td>
+</table>
+
+<br>
+
+
+<br>
+     
+<hr size="2">
+<center><b>Algorithms and Data Structures (L.EIC011) 2026/2027</b><br>
+  DCC/FCUP & DEI/FEUP - University of Porto
+</center>
+<hr size="2">
+
+</body>
+
+</html>

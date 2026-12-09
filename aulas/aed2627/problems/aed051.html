@@ -1,0 +1,192 @@
+<html>
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>[AED051] Cool Sequences</title>
+    <script>
+      function copyExample(btn, id, label, done) {
+        var pre = document.getElementById(id);
+        var text = pre.textContent.replace(/^\n/, "");
+        function ok() { btn.textContent = done; setTimeout(function () { btn.textContent = label; }, 1500); }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(ok);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); ok(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      }
+    </script>
+  </head>
+
+<body>
+
+<p><b>[to understand the context of this problem, you should read the <a target="_blank" href="https://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/practical/class08.html">class #08 exercise sheet</a>]</b></p>
+
+<hr>
+  
+<h2>[AED051] Cool Sequences</h2>
+
+<p><img align="right" src="aed051.jpg" width="350">
+You are given a sequence of positive integers of length <b>N</b>, <b>S</b>=(s<sub>1</sub>,s<sub>2</sub>,...,s<sub>N</sub>) and your goal is to remove some elements so that it becomes a <b>cool sequence</b>.</p>
+
+<p>In this problem, a sequence <i>S</i> is a <b>cool sequence</b> if for all elements <i>x</i> in <i>S</i>, the value <i>x</i> appears exactly <i>x</i> times in <i>S</i>.</p>
+
+<p>For example, (3,3,3), (4,2,4,1,4,2,4) and () (an empty sequence) are cool sequences, while (3,3,3,3) and (2,4,1,4,2) are not.</p>
+
+<h3>The Problem</h3>
+
+<p>Given a sequence <b>S</b> with <b>N</b> elements, find the minimum number of elements that needs to be removed so that it will be a cool sequence.</p>
+  
+<h3>Input</h3>
+
+<p>The first line contains <b>N</b>, the length of the sequence. The second line contains s<sub>1</sub> s<sub>2</sub> ... s<sub>N</sub>, that is the elements of the sequence separated by single spaces.</p>
+
+<h3>Output</h3>
+
+<p>The output should be a single line containing the minimum number of elements that needs to be removed so that <b>S</b> will be a cool sequence.</p>
+
+<h3>Constraints</h3>
+
+<p>The following limits are guaranteed in all the test cases that will be given to your program:</p>
+
+<table>
+      <tr>
+        <td>1 &le; <b>N</b> &le; 10<sup>5</sup></td>
+        <td>&nbsp; &nbsp; &nbsp;</td>
+        <td>Number of elements in the sequence</td>
+      </tr>
+      <tr>
+        <td>1 &le; <b>s<sub>i</sub></b> &le; 10<sup>9</sup></td>
+        <td>&nbsp; &nbsp; &nbsp;</td>
+        <td>Elements of the sequence</td>
+      </tr>
+    </table>
+
+<br>
+     
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+  <tr bgcolor="#e2e2e2">
+    <td>Example Input 1 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_1', 'Copy', 'Copied!')">Copy</button></td>
+    <td>Example Output 1 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_1', 'Copy', 'Copied!')">Copy</button></td>
+  </tr>
+  <tr bgcolor="white">
+    <td valign="top">
+      <pre id="ex_in_1">
+4
+3 3 3 3
+</pre>
+    </td>
+    <td valign="top">
+<pre id="ex_out_1">
+1
+</pre>
+    </td>
+  </tr>
+</td>
+</table>
+
+<br>
+    
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+  <tr bgcolor="#e2e2e2">
+    <td>Example Input 2 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_2', 'Copy', 'Copied!')">Copy</button></td>
+    <td>Example Output 2 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_2', 'Copy', 'Copied!')">Copy</button></td>
+  </tr>
+  <tr bgcolor="white">
+    <td valign="top">
+      <pre id="ex_in_2">
+5
+2 4 1 4 2
+</pre>
+    </td>
+    <td valign="top">
+<pre id="ex_out_2">
+2
+</pre>
+    </td>
+  </tr>
+</td>
+</table>
+
+<br>
+    
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+  <tr bgcolor="#e2e2e2">
+    <td>Example Input 3 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_3', 'Copy', 'Copied!')">Copy</button></td>
+    <td>Example Output 3 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_3', 'Copy', 'Copied!')">Copy</button></td>
+  </tr>
+  <tr bgcolor="white">
+    <td valign="top">
+      <pre id="ex_in_3">
+6
+1 2 2 3 3 3
+</pre>
+    </td>
+    <td valign="top">
+<pre id="ex_out_3">
+0
+</pre>
+    </td>
+  </tr>
+</td>
+</table>
+
+<br>
+    
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+  <tr bgcolor="#e2e2e2">
+    <td>Example Input 4 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_4', 'Copy', 'Copied!')">Copy</button></td>
+    <td>Example Output 4 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_4', 'Copy', 'Copied!')">Copy</button></td>
+  </tr>
+  <tr bgcolor="white">
+    <td valign="top">
+      <pre id="ex_in_4">
+1
+1000000000
+</pre>
+    </td>
+    <td valign="top">
+<pre id="ex_out_4">
+1
+</pre>
+    </td>
+  </tr>
+</td>
+</table>
+
+<br>
+    
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+  <tr bgcolor="#e2e2e2">
+    <td>Example Input 5 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_5', 'Copy', 'Copied!')">Copy</button></td>
+    <td>Example Output 5 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_5', 'Copy', 'Copied!')">Copy</button></td>
+  </tr>
+  <tr bgcolor="white">
+    <td valign="top">
+      <pre id="ex_in_5">
+8
+2 7 1 8 2 8 1 8
+</pre>
+    </td>
+    <td valign="top">
+<pre id="ex_out_5">
+5
+</pre>
+    </td>
+  </tr>
+</td>
+</table>
+
+<br>
+     
+<hr size="2">
+<center><b>Algorithms and Data Structures (L.EIC011) 2026/2027</b><br>
+  DCC/FCUP & DEI/FEUP - University of Porto
+</center>
+<hr size="2">
+
+</body>
+
+</html>

@@ -1,0 +1,196 @@
+<html>
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>[AED062] Counting Cells</title>
+    <script>
+      function copyExample(btn, id, label, done) {
+        var pre = document.getElementById(id);
+        var text = pre.textContent.replace(/^\n/, "");
+        function ok() { btn.textContent = done; setTimeout(function () { btn.textContent = label; }, 1500); }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(ok);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); ok(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      }
+    </script>
+  </head>
+
+<body>
+
+<p><b>[to understand the context of this problem, you should read the <a target="_blank" href="https://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/practical/class09.html">class #09 exercise sheet</a>]</b></p>
+
+<hr>
+  
+<h2>[AED062] Counting Cells</h2>
+
+<p><img align="right" src="aed062.png">
+Mary has a biology lab assignment and she needs your help. She is growing small microbes in a Petri dish and needs to look at them under a microscope to see which is the largest visible microbe.</p>
+
+<p>The Petri dish can be thought of as a 2D grid, that is, a matrix, where at each position there may or may not be a cell. Two cells are connected if they are adjacent vertically, horizontally or diagonally. A microbe is a collection of connected cells. For example, the following Petri dish has exactly three microbes (‘.’ is an empty position, ‘#’ is a position with a cell):</p>
+
+<table bgcolor="black">
+    <tr bgcolor="white">
+      <td width="15" align="center" bgcolor="yellow">#</td>
+      <td width="15" align="center" bgcolor="yellow">#</td>
+      <td width="15" align="center">.</td>
+      <td width="15" align="center" bgcolor="yellow">#</td>
+      <td width="15" align="center">.</td>
+      <td width="15" align="center">.</td>
+      <td width="15" align="center">.</td>      
+    </tr>
+    <tr bgcolor="white">
+      <td width="15" align="center">.</td>
+      <td width="15" align="center" bgcolor="yellow">#</td>
+      <td width="15" align="center" bgcolor="yellow">#</td>
+      <td width="15" align="center" bgcolor="yellow">#</td>
+      <td width="15" align="center">.</td>
+      <td width="15" align="center">.</td>
+      <td width="15" align="center">.</td>      
+    </tr>
+    <tr bgcolor="white">
+      <td width="15" align="center">.</td>
+      <td width="15" align="center">.</td>
+      <td width="15" align="center">.</td>
+      <td width="15" align="center">.</td>
+      <td width="15" align="center">.</td>
+      <td width="15" align="center" bgcolor="palegreen">#</td>
+      <td width="15" align="center" bgcolor="palegreen">#</td>      
+    </tr>
+    <tr bgcolor="white">
+      <td width="15" align="center">.</td>
+      <td width="15" align="center" bgcolor="cyan">#</td>
+      <td width="15" align="center">.</td>
+      <td width="15" align="center">.</td>
+      <td width="15" align="center">.</td>
+      <td width="15" align="center" bgcolor="palegreen">#</td>
+      <td width="15" align="center" bgcolor="palegreen">#</td>      
+    </tr>
+    <tr bgcolor="white">
+      <td width="15" align="center" bgcolor="cyan">#</td>
+      <td width="15" align="center">.</td>
+      <td width="15" align="center" bgcolor="cyan">#</td>
+      <td width="15" align="center">.</td>
+      <td width="15" align="center">.</td>
+      <td width="15" align="center">.</td>
+      <td width="15" align="center">.</td>      
+    </tr>
+</table>
+
+<p>The size of a microbe is equal to the number of cells that make it up. In the picture above, the 3 microbes are 6 (the yellow one), 3 (the blue one) and 4 (the green one). The largest microbe is the one with the largest size. In this case, the largest microbe is the yellow one.</p>
+
+<h3>The Problem</h3>
+
+<p>Given the state of several cultures of microbes (indicated by a matrix of cells) your task is to find out <b>the number of microbes and the size of the largest microbe</b> in each of them, that is, the number of connected sets of cells and the size of the largest one in each case.</p>
+  
+<h3>Input</h3>
+
+<p>The first line of the input contains a number <b>N</b> indicating the number of cases to consider.</p>
+
+<p>Each of the cases begins with two numbers <b>R</b> and <b>C</b> indicating respectively the number of rows and columns of the Petri dish to be considered, followed by <b>R</b> lines, each with <b>C</b> characters, indicating the content of each position: ‘.’ for an empty position and ‘#’ for a position with a cell.</p>
+
+<h3>Output</h3>
+
+<p>The output should consist of <b>N</b> lines, one for each input case. Each one should have two numbers separated by a single space: the number of microbes and  the size of the largest microbe in the corresponding case.</p>
+
+<h3>Constraints</h3>
+
+<p>The following limits are guaranteed in all the test cases that will be given to your program:</p>
+
+<table>
+      <tr>
+        <td>1 &le; <b>N</b> &le; 20</td>
+        <td>&nbsp; &nbsp; &nbsp;</td>
+        <td>Number of test cases</td>
+      </tr>
+      <tr>
+        <td>1 &le; <b>R, C</b> &le; 100</td>
+        <td>&nbsp; &nbsp; &nbsp;</td>
+        <td>Number of rows and columns</td>
+      </tr>
+    </table>
+
+<br>
+     
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+  <tr bgcolor="#e2e2e2">
+    <td>Example Input <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_1', 'Copy', 'Copied!')">Copy</button></td>
+      <td>Example Output <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_1', 'Copy', 'Copied!')">Copy</button></td>
+  </tr>
+  <tr bgcolor="white">
+    <td valign="top">
+<pre id="ex_in_1">
+2
+5 7
+##.#...
+.###...
+.....##
+.#...##
+#.#....
+4 4
+##.#
+...#
+#...
+..#.
+</pre>
+    </td>
+    <td valign="top">
+<pre id="ex_out_1">
+3 6
+4 2
+</pre>
+    </td>
+  </tr>
+</td>
+</table>
+
+<p><b>Explanation of Example Input</b></p>
+
+<p>The first case corresponds to the figure in the problem statement with 3 microbes, the largest one (in yellow) with 6 cells.</p>
+
+<p>The second case corresponds to the following figure, with different components indicated in different color and the largest one having 2 cells (green or yellow).</p>
+
+    <table bgcolor="black">
+    <tr bgcolor="white">
+      <td width="15" align="center" bgcolor="palegreen">#</td>
+      <td width="15" align="center" bgcolor="palegreen">#</td>
+      <td width="15" align="center">.</td>
+      <td width="15" align="center" bgcolor="yellow">#</td>      
+    </tr>
+    <tr bgcolor="white">
+      <td width="15" align="center">.</td>
+      <td width="15" align="center">.</td>
+      <td width="15" align="center">.</td>
+      <td width="15" align="center" bgcolor="yellow">#</td>      
+    </tr>
+    <tr bgcolor="white">
+      <td width="15" align="center" bgcolor="cyan">#</td>
+      <td width="15" align="center">.</td>
+      <td width="15" align="center">.</td>
+      <td width="15" align="center">.</td>
+    </tr>
+    <tr bgcolor="white">
+      <td width="15" align="center">.</td>
+      <td width="15" align="center">.</td>
+      <td width="15" align="center" bgcolor="orange">#</td>
+      <td width="15" align="center">.</td>
+    </tr>
+  </table>
+
+  
+
+<br>
+     
+<hr size="2">
+<center><b>Algorithms and Data Structures (L.EIC011) 2026/2027</b><br>
+  DCC/FCUP & DEI/FEUP - University of Porto
+</center>
+<hr size="2">
+
+</body>
+
+</html>

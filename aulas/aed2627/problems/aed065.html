@@ -1,0 +1,239 @@
+<html>
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>[AED065] 2D Maze</title>
+    <script>
+      function copyExample(btn, id, label, done) {
+        var pre = document.getElementById(id);
+        var text = pre.textContent.replace(/^\n/, "");
+        function ok() { btn.textContent = done; setTimeout(function () { btn.textContent = label; }, 1500); }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(ok);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); ok(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      }
+    </script>
+  </head>
+
+<body>
+
+<p><b>[to understand the context of this problem, you should read the <a target="_blank" href="https://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/practical/class10.html">class #10 exercise sheet</a>]</b></p>
+
+<hr>
+  
+<h2>[AED065] 2D Maze</h2>
+
+<p><img align="right" src="aed065.png">
+  Imagine you are implementing a game with a maze represented by a matrix. The player's objective (<img style="margin-bottom: -4px;" src="aed065_person.png" height="22">) is to reach the treasure (<img style="margin-bottom: -4px;" src="aed065_treasure.png" height="22">) in <b>as few moves as possible</b>, and can move horizontally or vertically to neighbouring cells. A possible maze is shown below (left figure) and the number of moves it takes the player to reach each cell from their starting position (right figure).</p>
+
+<p><img src="aed065_explanation.png" height="180"></p>
+
+<p>The maze is represented by a character matrix, where '#' represents a wall, '.' an empty cell, 'P' the player and 'T' the treasure. For example, the maze above would be represented by:</p>
+
+
+<table bgcolor="black" cellspacing="1">
+  <tr bgcolor="white">
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">#</td>
+  </tr>
+  <tr bgcolor="white">
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center" bgcolor="#e2e2e2">P</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">#</td>
+  </tr>
+  <tr bgcolor="white">
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">#</td>
+  </tr>
+  <tr bgcolor="white">
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">#</td>
+  </tr>
+  <tr bgcolor="white">
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">#</td>
+  </tr>
+  <tr bgcolor="white">
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">#</td>
+  </tr>
+  <tr bgcolor="white">
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">#</td>
+  </tr>
+  <tr bgcolor="white">
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center" bgcolor="#ffdddd">T</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">.</td>
+    <td width="15" align="center">#</td>
+  </tr>
+  <tr bgcolor="white">
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">#</td>
+    <td width="15" align="center">#</td>
+  </tr>
+</table>
+
+<h3>The Problem</h3>
+
+<p>Given a character maze of <b>R</b> rows by <b>C</b> columns as described above, your task is to compute the minimum moves that the player needs to make to reach the treasure.</p>
+  
+<h3>Input</h3>
+
+<p>The first line of the input contains a number <b>N</b> indicating the number of cases to consider.</p>
+
+<p>Each of the cases begins with two numbers <b>R</b> and <b>C</b> indicating respectively the number of rows and columns of the maze to be considered, followed by <b>R</b> lines, each with <b>C</b> characters, indicating the content of each position: '.' for an empty position, '#' for a wall, 'P' for the player and 'T' for the treasure.</p>
+
+<p>You can assume that the maze will contain exactly one position with a player and exactly one position with a treasure. You can also assume that there exists a path between the player and the treasure and that there will always exist walls separating the inside of the maze from the outside.</p>
+
+
+<h3>Output</h3>
+
+<p>The output should consist of <b>N</b> lines, one for each input case. Each one should have a single integer indicating the number of moves the player needs to make to reach the treasure.</p>
+
+<h3>Constraints</h3>
+
+<p>The following limits are guaranteed in all the test cases that will be given to your program:</p>
+
+<table>
+      <tr>
+        <td>1 &le; <b>N</b> &le; 5</td>
+        <td>&nbsp; &nbsp; &nbsp;</td>
+        <td>Number of test cases</td>
+      </tr>
+      <tr>
+        <td>1 &le; <b>R, C</b> &le; 250</td>
+        <td>&nbsp; &nbsp; &nbsp;</td>
+        <td>Number of rows and columns</td>
+      </tr>
+    </table>
+
+<br>
+     
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+  <tr bgcolor="#e2e2e2">
+    <td>Example Input <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_1', 'Copy', 'Copied!')">Copy</button></td>
+      <td>Example Output <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_1', 'Copy', 'Copied!')">Copy</button></td>
+  </tr>
+  <tr bgcolor="white">
+    <td valign="top">
+<pre id="ex_in_1">
+2
+9 10
+##########
+#..P.....#
+#.##.###.#
+#..#.....#
+##.#.#.###
+#....#...#
+#.######.#
+#.....T..#
+##########
+5 5
+#####
+#..P#
+#.#.#
+#T..#
+#####
+</pre>
+    </td>
+    <td valign="top">
+<pre id="ex_out_1">
+13
+4
+</pre>
+    </td>
+  </tr>
+</td>
+</table>
+
+<p><b>Explanation of Example Input</b></p>
+
+<p>The first case corresponds to the figure in the problem statement, in which the player needs to make 13 moves.</p>
+
+<p>In the second case the player needs to make 4 moves: down&rarr;down&rarr;left&rarr;left.</p>
+
+<br>
+     
+<hr size="2">
+<center><b>Algorithms and Data Structures (L.EIC011) 2026/2027</b><br>
+  DCC/FCUP & DEI/FEUP - University of Porto
+</center>
+<hr size="2">
+
+</body>
+
+</html>

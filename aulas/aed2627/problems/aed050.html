@@ -1,0 +1,136 @@
+<html>
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>[AED050] Movie Reviews</title>
+    <script>
+      function copyExample(btn, id, label, done) {
+        var pre = document.getElementById(id);
+        var text = pre.textContent.replace(/^\n/, "");
+        function ok() { btn.textContent = done; setTimeout(function () { btn.textContent = label; }, 1500); }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(ok);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); ok(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      }
+    </script>
+  </head>
+
+<body>
+
+<p><b>[to understand the context of this problem, you should read the <a target="_blank" href="https://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/practical/class08.html">class #08 exercise sheet</a>]</b></p>
+
+<hr>
+  
+<h2>[AED050] Movie Reviews</h2>
+
+<p><img align="right" src="aed050.png" width="200">
+  If you like cinema, you certainly know websites such as <i>IMDB</i> or <i>Rotten Tomatoes</i>. These websites contain a lot of information about movies, with particular emphasis on reviews made by users. In this problem, we want to be able to process reviews. Each review is given as a pair <i>(movieName, score)</i>, with the scores being integers between 1 and 10.</p>
+
+
+<h3>The Problem</h3>
+
+<p>Given a collection of movie reviews, your task is to find out the following values:</p>
+
+<ul>
+  <li>The number of different movies with at least one review.</li>
+  <li>The maximum number of reviews of a single movie, and how many movies have that maximum number of reviews.</li>
+  <li>The number of movies for which there are more positive reviews (&ge;5) than negative reviews (&lt;5).</li>
+</ul>
+  
+<h3>Input</h3>
+
+<p>The first line of the input contains an integer <b>N</b>, the number of movie reviews.</p>
+
+<p>The next lines each contain a movie review given as a pair <b>M<sub>i</sub> S<sub>i</sub></b> indicating the movie name (a string without spaces) and a score (an integer between 1 and 10).</p>
+
+<h3>Output</h3>
+
+<p>The output should consist of three lines:</p>
+
+<ul>
+  <li>The first line should contain one integer: the number of different movies with at least one review.
+  <li>The second line should contain two integers separated by one space: the maximum number of reviews a single movie has and how many movies have that number of reviews.
+  <li>The third line should contain one integer: the number of movies with more positive than negative reviews.
+</ul>
+  
+<h3>Constraints</h3>
+
+<p>The following limits are guaranteed in all the test cases that will be given to your program:</p>
+
+    <table>
+      <tr>
+        <td>1 &le; <b>N</b> &le; 10<sup>5</sup></td>
+        <td>&nbsp; &nbsp; &nbsp;</td>
+        <td>Number of movie reviews</td>
+      </tr>
+      <tr>
+        <td>1 &le; <b>|M<sub>i</sub>|</b> &le; 30</td>
+        <td>&nbsp; &nbsp; &nbsp;</td>
+        <td>Length of each movie name</td>
+      </tr>
+      <tr>
+        <td>1 &le; <b>S<sub>i</sub></b> &le; 10</td>
+        <td>&nbsp; &nbsp; &nbsp;</td>
+        <td>Review score</td>
+      </tr>
+    </table>
+
+<br>
+     
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+
+    <tr bgcolor="#e2e2e2">
+      <td>Example Input <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_1', 'Copy', 'Copied!')">Copy</button></td>
+      <td>Example Output <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_1', 'Copy', 'Copied!')">Copy</button></td>
+    </tr>
+    <tr bgcolor="white">
+      <td valign="top">
+<pre id="ex_in_1">
+11
+Dune2 10
+DeadPoolandWolverine 8
+InsideOut2 6
+JokerFolieADeux 4
+JokerFolieADeux 6
+Dune2 8
+DeadPoolandWolverine 7
+Dune2 4
+InsideOut2 7
+InsideOut2 8
+Megalopolis 4
+</pre>
+      </td>
+      <td valign="top">
+<pre id="ex_out_1">
+5
+3 2
+3
+</pre>
+      </td>
+    </tr>
+    </table>
+
+<p><b>Explanation of Example Input:</b></p>
+
+<ul>
+  <li>There are 5 different movies: <i>Dune2</i>, <i>DeadPoolandWolverine</i>, <i>InsideOut2</i>, <i>JokerFolieADeux</i> and <i>Megalopolis</i>.</li>
+  <li>The maximum amount of reviews of a single movie is 3 and there are two movies with 3 reviews: <i>Dune2</i> and <i>InsideOut2</i>.</li>
+  <li>There are 3 movies with more positive reviews than negative: <i>Dune2</i>, <i>DeadPoolandWolverine</i> and <i>InsideOut2</i>.</li>
+</ul>
+
+<br>
+     
+<hr size="2">
+<center><b>Algorithms and Data Structures (L.EIC011) 2026/2027</b><br>
+  DCC/FCUP & DEI/FEUP - University of Porto
+</center>
+<hr size="2">
+
+</body>
+
+</html>

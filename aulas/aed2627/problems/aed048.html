@@ -1,0 +1,166 @@
+<html>
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>[AED048] Pokemon Battle</title>
+    <script>
+      function copyExample(btn, id, label, done) {
+        var pre = document.getElementById(id);
+        var text = pre.textContent.replace(/^\n/, "");
+        function ok() { btn.textContent = done; setTimeout(function () { btn.textContent = label; }, 1500); }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(ok);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); ok(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      }
+    </script>
+  </head>
+
+<body>
+
+<p><b>[to understand the context of this problem, you should read the <a target="_blank" href="https://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/practical/class08.html">class #08 exercise sheet</a>]</b></p>
+
+<hr>
+  
+<h2>[AED048] Pokemon Battle</h2>
+
+<p><img align="right" src="aed048.png" width="200">
+  After the sticker collection, Alice has now decided to collect Pokemon cards and she is ready to battle with Bob! Each Pokemon card is identified by a positive integer number, representing its "energy". Initially, Alice and Bob each have their own deck of cards. The battle takes place as follows:  
+</p>
+
+<ul>
+  <li>At the start of a round Alice chooses her highest remaining energy card (let that card be known as <i>A</i>). Bob does the same and chooses <i>B</i>, his highest remaining card.</li>
+  <li>There is a fight between cards <i>A</i> and <i>B</i> and the highest energy card wins:
+    <ul>
+      <li>If <i>energy(A) &gt; energy(B)</i>, then <i>B</i> "dies" and goes out of the battle. <i>A</i> returns to Alice's deck but its energy is decreased to <i>energy(A) - energy(B)</i>.
+      <li>If <i>energy(A) &lt; energy(B)</i>, then <i>A</i> "dies" and goes out of the battle. <i>B</i> returns to Bob's deck but its energy is decreased to <i>energy(B) - energy(A)</i>.
+      <li>If <i>energy(A) = energy(B)</i>, then both <i>A</i> and <i>B</i> "die" and go out of the battle.</li>
+    </ul>
+  <li>The game ends when one of the children runs out of cards in their deck.</li>
+  <li>The winner is the one who is left with some cards, and a draw can occur if the last battle results in both players running out of cards.</li>
+</ul>
+
+  <p>Alice doesn't want to lose to Bob and needs your help to find who will win and how many cards they will have.</p>
+
+  
+<h3>The Problem</h3>
+
+<p>Given the composition of both Alice and Bob's initial Pokemon card decks, your task is to simulate the battle and determine who will win the game and how many cards the winner will be left with in the end.</p>
+  
+<h3>Input</h3>
+
+<p>The first line of the input contains an integer <b>A</b>, representing the number of cards Alice has in her initial deck. The second line contains <b>A</b> space separated integers <b>A<sub>i</sub></b>, representing the pokemon cards in her deck.</p>
+
+<p>The third line of the input contains an integer <b>B</b>, representing the number of cards Bob has in his initial deck . The fourth line contains <b>B</b> space separated integers <b>B<sub>i</sub></b>, representing the pokemon cards in his deck.</p>
+
+<h3>Output</h3>
+
+<p>The output should consist of two lines. The first one should be <tt>"Alice wins"</tt>, <tt>"Bob wins"</tt> or <tt>"Tie"</tt>, indicating who won (or if there was a tie, with the last battle "killing" both remaining cards). The second line should contain a single integer indicating the number of cards left in the winner's deck after the battle (this number should be 0 in case of a tie).</p>
+
+<h3>Constraints</h3>
+
+<p>The following limits are guaranteed in all the test cases that will be given to your program:</p>
+
+    <table>
+      <tr>
+        <td>1 &le; <b>A</b> &le; 10<sup>5</sup></td>
+        <td>&nbsp; &nbsp; &nbsp;</td>
+        <td>Number of Pokemon cards in Alice's initial deck</td>
+      </tr>
+      <tr>
+        <td>1 &le; <b>A<sub>i</sub></b> &le; 10<sup>9</sup></td>
+        <td>&nbsp; &nbsp; &nbsp;</td>
+        <td>Initial energy of Alice's cards</td>
+      </tr>
+      <tr>
+        <td>1 &le; <b>B</b> &le; 10<sup>5</sup></td>
+        <td>&nbsp; &nbsp; &nbsp;</td>
+        <td>Number of Pokemon cards in Bob's initial deck</td>
+      </tr>
+      <tr>
+        <td>1 &le; <b>B<sub>i</sub></b> &le; 10<sup>9</sup></td>
+        <td>&nbsp; &nbsp; &nbsp;</td>
+        <td>Initial energy of Bob's cards</td>
+      </tr>
+
+    </table>
+
+<br>
+     
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+
+    <tr bgcolor="#e2e2e2">
+      <td>Example Input 1 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_1', 'Copy', 'Copied!')">Copy</button></td>
+      <td>Example Output 1 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_1', 'Copy', 'Copied!')">Copy</button></td>
+    </tr>
+    <tr bgcolor="white">
+      <td valign="top">
+<pre id="ex_in_1">
+3
+400 300 700
+4
+700 200 500 200
+</pre>
+      </td>
+      <td valign="top">
+<pre id="ex_out_1">
+Bob wins
+2
+</pre>
+      </td>
+    </tr>
+    </table>
+
+<p><b>Explanation of Example Input 1:</b></p>
+
+<p>Bob wins and there are two cards left in his deck at the end:</p>
+
+<ul>
+  <li><b>Round 1:</b> Two 700 cards fight and both "die" leaving Alice={400,300} and Bob={200,500,200}
+  <li><b>Round 2:</b> Alice's 400 fights with Bob's 500; Bob wins and we are left with Alice={300} and Bob={200,100,200}
+  <li><b>Round 3:</b> Alice's 300 fights Bob's 200; Alice wins and the situation becomes Alice={100} and Bob={100,200}
+  <li><b>Round 4:</b> Alice's 100 fights Bob's 200; Bob wins and the game ends with Alice={} and Bob={100,100}
+</ul>
+
+<br>
+
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+
+    <tr bgcolor="#e2e2e2">
+      <td>Example Input 2 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_2', 'Copy', 'Copied!')">Copy</button></td>
+      <td>Example Output 2 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_2', 'Copy', 'Copied!')">Copy</button></td>
+    </tr>
+    <tr bgcolor="white">
+      <td valign="top">
+<pre id="ex_in_2">
+1
+200
+1
+200
+</pre>
+      </td>
+      <td valign="top">
+<pre id="ex_out_2">
+Tie
+0
+</pre>
+      </td>
+    </tr>
+    </table>
+
+
+<br>
+
+<hr size="2">
+<center><b>Algorithms and Data Structures (L.EIC011) 2026/2027</b><br>
+  DCC/FCUP & DEI/FEUP - University of Porto
+</center>
+<hr size="2">
+
+</body>
+
+</html>

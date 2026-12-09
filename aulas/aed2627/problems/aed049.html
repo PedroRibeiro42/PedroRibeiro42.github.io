@@ -1,0 +1,134 @@
+<html>
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>[AED049] Life Moments</title>
+    <script>
+      function copyExample(btn, id, label, done) {
+        var pre = document.getElementById(id);
+        var text = pre.textContent.replace(/^\n/, "");
+        function ok() { btn.textContent = done; setTimeout(function () { btn.textContent = label; }, 1500); }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(ok);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); ok(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      }
+    </script>
+  </head>
+
+<body>
+
+<p><b>[to understand the context of this problem, you should read the <a target="_blank" href="https://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/practical/class08.html">class #08 exercise sheet</a>]</b></p>
+
+<hr>
+  
+<h2>[AED049] Life Moments</h2>
+
+<p><img align="right" src="aed049.png" width="250">
+  Arthur Dent already knows that <a target="_blank" href="https://en.wikipedia.org/wiki/42_(number)#The_Hitchhiker's_Guide_to_the_Galaxy">42 is the answer to the ultimate question of life, the universe, and everything</a>, but he just can't stop thinking about the meaning of life. In his quest for self-discovery, he has started to keep track of significant life moments. He records these moments in a sequence, one after another, as he goes through his day. However, Arthur is a bit forgetful, and he frequently wonders if something similar has already happened to him before....</p>
+
+<p>For each new event in his day, Arthur tries to recall the most recent time he experienced something similar. If he remembers a previous, similar event, he notes the position of that memory. If not, he just writes down -1.</p>
+  
+<h3>The Problem</h3>
+
+<p>Given a sequence of Arthur's life events (given as integer identifiers), find out where each event has last occurred before, if at all. For each event in the sequence, record the most recent previous occurrence of that exact event. If it’s the first time Arthur has experienced it, mark it as -1.</p>
+  
+<h3>Input</h3>
+
+<p>The first line of the input contains an integer <b>N</b>, the number of events Arthur has recorded. The second line contains <b>N</b> integers <b>A<sub>1</sub>, A<sub>2</sub>, ..., A<sub>N</sub></b>, representing the sequence of Arthur's life events. Each number represents a unique kind of event.</p>
+
+<h3>Output</h3>
+
+<p>The output should consist of one line with a sequence of integers <b>B</b>, where each element <b>B<sub>i</sub></b> represents the last position where the event <b>A<sub>i</sub></b> previously appeared in Arthur’s day. If it’s the first occurrence, print <code>-1</code> for that position. There should be a single space between elements, but no extra spaces at the start or end of the line.</p>
+
+<p>The first example includes a detailed explanation of the output.</p>
+  
+<h3>Constraints</h3>
+
+<p>The following limits are guaranteed in all the test cases that will be given to your program:</p>
+
+    <table>
+      <tr>
+        <td>1 &le; <b>N</b> &le; 10<sup>5</sup></td>
+        <td>&nbsp; &nbsp; &nbsp;</td>
+        <td>Number of events</td>
+      </tr>
+      <tr>
+        <td>1 &le; <b>A<sub>i</sub></b> &le; 10<sup>9</sup></td>
+        <td>&nbsp; &nbsp; &nbsp;</td>
+        <td>Identifier of each event</td>
+      </tr>
+    </table>
+
+<br>
+     
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+
+    <tr bgcolor="#e2e2e2">
+      <td>Example Input 1 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_1', 'Copy', 'Copied!')">Copy</button></td>
+      <td>Example Output 1 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_1', 'Copy', 'Copied!')">Copy</button></td>
+    </tr>
+    <tr bgcolor="white">
+      <td valign="top">
+<pre id="ex_in_1">
+5
+1 2 1 1 3
+</pre>
+      </td>
+      <td valign="top">
+<pre id="ex_out_1">
+-1 -1 1 3 -1
+</pre>
+      </td>
+    </tr>
+    </table>
+
+<p><b>Explanation of Example Input 1:</b></p>
+
+<ul>
+<li><i>i = 1</i>: There is no <i>1</i> before <i>A<sub>1</sub> = 1</i>, so <i>B<sub>1</sub> = -1</i>.</li>
+<li><i>i = 2</i>: There is no <i>2</i> before <i>A<sub>2</sub> = 2</i>, so <i>B<sub>2</sub> = -1</i>.</li>
+<li><i>i = 3</i>: The most recent occurrence of <i>1</i> before <i>A<sub>3</sub> = 1</i> is <i>A<sub>1</sub></i>, so <i>B<sub>3</sub> = 1</i>.</li>
+<li><i>i = 4</i>: The most recent occurrence of <i>1</i> before <i>A<sub>4</sub> = 1</i> is <i>A<sub>3</sub></i>, so <i>B<sub>4</sub> = 3</i>.</li>
+<li><i>i = 5</i>: There is no <i>3</i> before <i>A<sub>5</sub> = 3</i>, so <i>B<sub>5</sub> = -1</i>.</li>
+</ul>
+
+
+<br>
+     
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+
+    <tr bgcolor="#e2e2e2">
+      <td>Example Input 2 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_2', 'Copy', 'Copied!')">Copy</button></td>
+      <td>Example Output 2 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_2', 'Copy', 'Copied!')">Copy</button></td>
+    </tr>
+    <tr bgcolor="white">
+      <td valign="top">
+<pre id="ex_in_2">
+4
+1 1000000000 1000000000 1
+</pre>
+      </td>
+      <td valign="top">
+<pre id="ex_out_2">
+-1 -1 2 1
+</pre>
+      </td>
+    </tr>
+    </table>
+
+<br>
+
+<hr size="2">
+<center><b>Algorithms and Data Structures (L.EIC011) 2026/2027</b><br>
+  DCC/FCUP & DEI/FEUP - University of Porto
+</center>
+<hr size="2">
+
+</body>
+
+</html>

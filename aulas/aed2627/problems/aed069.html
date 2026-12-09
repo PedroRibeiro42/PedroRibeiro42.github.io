@@ -1,0 +1,212 @@
+<html>
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>[AED069] Shortest Path</title>
+    <style>
+    .function {
+        color: black;
+        background: #eeeeee;
+        margin: 2px;
+        padding: 2px;
+        border: 1px dashed black;
+    }
+  </style>
+    <script>
+      function copyExample(btn, id, label, done) {
+        var pre = document.getElementById(id);
+        var text = pre.textContent.replace(/^\n/, "");
+        function ok() { btn.textContent = done; setTimeout(function () { btn.textContent = label; }, 1500); }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(ok);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); ok(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      }
+    </script>
+  </head>
+
+<body>
+
+<p><b>[to understand the context of this problem, you should read the <a target="_blank" href="https://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/practical/class10.html">class #10 exercise sheet</a>]</b></p>
+
+<hr>
+  
+<h2>[AED069] Shortest Path</h2>
+
+<p style="color:red"><img align="right" src="aed069.png" width="280">
+In this problem you should only submit a <b>graph.h</b> file with a self-contained definition of a class Graph.</p>
+
+<h3>Base Code</h3>
+
+<p>
+  Use as a basis the class Graph (<a href="https://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/practical/graph.html">see code</a> | <a href="https://www.dcc.fc.up.pt/~pribeiro/aulas/aed2627/practical/graph.h">download code</a>) which implements a graph (that can have directions and weights) using an adjacency list, assumes nodes are identified by integers between 1 and |V| and already has methods for adding an edge, reading a graph, clearing the visited marks and doing a basic DFS and a basic BFS.</p>
+
+<h3>The Problem</h3>
+
+<p>Add a new method <span class="function">std::list&lt;int&gt; shortestPath(int a, int b)</span> to the class. When called on an unweighted graph, the function should <b>return a shortest path between node <i>a</i> and node <i>b</i></b>, given as a list of successive nodes on the path, starting with <i>a</i> and ending on <i>b</i>.</p>
+
+<p>If there is no such path, the returned list should be empty. <b>If there is more than one path, choose the path that is smaller lexicographically when starting from the end </b> (e.g. path a<sub>1</sub>&rarr;a<sub>2</sub>&rarr;...&rarr;a<sub>n</sub> is smaller lexicographically than b<sub>1</sub>&rarr;b<sub>2</sub>&rarr;...&rarr;b<sub>n</sub> if a<sub>n</sub>&lt;b<sub>n</sub>; in case of tie if a<sub>n-1</sub>&lt;b<sub>n-1</sub>, in case of a new tie if a<sub>n-2</sub>&lt;b<sub>n-2</sub> and so on). This corresponds to always choosing the smallest possible predecessor for each node on the path.</p> 
+
+<p>All the input graphs will be <b>simple</b> (no self-loops or parallel edges) and <b>unweighted</b>, but they can be <b>directed</b> or <b>undirected</b>. It is guaranteed that |V|&le;100, |E|&le;500 and that the function will be called with valid nodes (i.e., 1&le;a,b&le;|V|) and that <i>a</i> will be different from <i>b</i>.</p>
+
+<h3>Submission</h3>
+
+<p>You should submit the file <i>graph.h</i> with the method <b>shortestPath</b> added to Graph as requested (<b>and without removing any of the other existing methods</b>). You can however create additional methods and/or attribute variables, if you need them.</p>
+
+<p>Mooshak will use the following code to link to your class, read the inputs, build the graphs and call your method, printing its result.</p>
+
+<div style="text-align:right; margin-bottom:0.3em"><button type="button" onclick="copyExample(this, 'tester_code', 'Copy', 'Copied!')">Copy</button></div>
+<!-- HTML generated using hilite.me --><div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre id="tester_code" style="margin: 0; line-height: 125%"><span style="color: #557799">#include &lt;iostream&gt;</span>
+<span style="color: #557799">#include &quot;graph.h&quot;</span>
+
+<span style="color: #333399; font-weight: bold">int</span> <span style="color: #0066BB; font-weight: bold">main</span>() {
+
+  <span style="color: #888888">// Read one input graph</span>
+  Graph <span style="color: #333333">*</span>g <span style="color: #333333">=</span> Graph<span style="color: #333333">::</span>readGraph();
+
+  <span style="color: #888888">// read q pairs of integers to indicate the queries</span>
+  <span style="color: #333399; font-weight: bold">int</span> q;
+  std<span style="color: #333333">::</span>cin <span style="color: #333333">&gt;&gt;</span> q;
+  <span style="color: #008800; font-weight: bold">for</span> (<span style="color: #333399; font-weight: bold">int</span> i<span style="color: #333333">=</span><span style="color: #0000DD; font-weight: bold">0</span>; i<span style="color: #333333">&lt;</span>q; i<span style="color: #333333">++</span>) {
+    <span style="color: #333399; font-weight: bold">int</span> a, b;
+    std<span style="color: #333333">::</span>cin <span style="color: #333333">&gt;&gt;</span> a <span style="color: #333333">&gt;&gt;</span> b;
+    std<span style="color: #333333">::</span>cout <span style="color: #333333">&lt;&lt;</span> <span style="background-color: #fff0f0">&quot;g-&gt;shortestPath(&quot;</span> <span style="color: #333333">&lt;&lt;</span> a <span style="color: #333333">&lt;&lt;</span> <span style="background-color: #fff0f0">&quot;,&quot;</span> <span style="color: #333333">&lt;&lt;</span> b <span style="color: #333333">&lt;&lt;</span> <span style="background-color: #fff0f0">&quot;) =&quot;</span>;
+    std<span style="color: #333333">::</span>list<span style="color: #333333">&lt;</span><span style="color: #333399; font-weight: bold">int</span><span style="color: #333333">&gt;</span> path <span style="color: #333333">=</span> g<span style="color: #333333">-&gt;</span>shortestPath(a,b);
+    <span style="color: #008800; font-weight: bold">if</span> (path.size() <span style="color: #333333">==</span> <span style="color: #0000DD; font-weight: bold">0</span>) std<span style="color: #333333">::</span>cout <span style="color: #333333">&lt;&lt;</span> <span style="background-color: #fff0f0">&quot; EMPTY&quot;</span>;
+    <span style="color: #008800; font-weight: bold">else</span> <span style="color: #008800; font-weight: bold">for</span> (<span style="color: #333399; font-weight: bold">int</span> v <span style="color: #333333">:</span> path) std<span style="color: #333333">::</span>cout <span style="color: #333333">&lt;&lt;</span> <span style="background-color: #fff0f0">&quot; &quot;</span> <span style="color: #333333">&lt;&lt;</span> v;
+    std<span style="color: #333333">::</span>cout <span style="color: #333333">&lt;&lt;</span> std<span style="color: #333333">::</span>endl;
+  }
+  
+  <span style="color: #008800; font-weight: bold">delete</span> g;
+  
+  <span style="color: #008800; font-weight: bold">return</span> <span style="color: #0000DD; font-weight: bold">0</span>;
+}
+</pre></div>
+
+<br>
+
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+
+    <tr bgcolor="#e2e2e2">
+      <td>Example Input 1 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_1', 'Copy', 'Copied!')">Copy</button></td>
+      <td>Example Output 1 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_1', 'Copy', 'Copied!')">Copy</button></td>
+    </tr>
+    <tr bgcolor="white">
+      <td valign="top">
+<pre id="ex_in_1">
+9 undirected unweighted
+9
+1 3
+4 3
+4 5
+5 6
+5 7
+6 9
+7 8
+1 2
+4 2
+6
+1 2
+1 5
+1 8
+4 9
+8 3
+5 1
+</pre>
+      </td>
+      <td valign="top">
+<pre id="ex_out_1">
+g->shortestPath(1,2) = 1 2
+g->shortestPath(1,5) = 1 2 4 5
+g->shortestPath(1,8) = 1 2 4 5 7 8
+g->shortestPath(4,9) = 4 5 6 9
+g->shortestPath(8,3) = 8 7 5 4 3
+g->shortestPath(5,1) = 5 4 2 1
+</pre>
+      </td>
+    </tr>
+    </table>
+
+<p><b>Explanation of Example Input 1</b></p>
+
+<p>The graph of the example input 1 corresponds to the following figure:</p>
+
+<p><img src="aed069_graph1.png" width="260"></p>
+
+<ul>
+  <li><i>g->shortestPath(1,2) = 1 2</i>, corresponding to path 1&rarr;2
+  <li><i>g->shortestPath(1,5) = 1 2 4 5</i>, corresponding to path 1&rarr;2&rarr;4&rarr;5 (path 1&rarr;3&rarr;4&rarr;5 has the same distance but it is not smaller lexicographically)
+  <li><i>g->shortestPath(1,8) = 1 2 4 5 7 8</i>, corresponding to path: 1&rarr;2&rarr;4&rarr;5&rarr;7&rarr;8 (path 1&rarr;3&rarr;4&rarr;5&rarr;7&rarr;8 has the same distance but it is not smaller lexicographically)
+  <li><i>g->shortestPath(4,9) = 4 5 6 9</i>, corresponding to path: 4&rarr;5&rarr;6&rarr;9
+  <li><i>g->shortestPath(8,3) = 8 7 5 4 3</i>, corresponding to path: 8&rarr;7&rarr;5&rarr;4&rarr;3
+  <li><i>g->shortestPath(5,1) = 5 4 2 1</i>, corresponding to path: 5&rarr;4&rarr;2&rarr;1 (path 5&rarr;4&rarr;3&rarr;1 has the same distance but it is not smaller lexicographically)
+</ul>
+
+<br>
+
+<table cellspacing="1" cellpadding="4" bgcolor="black" border="0">
+
+    <tr bgcolor="#e2e2e2">
+      <td>Example Input 2 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_in_2', 'Copy', 'Copied!')">Copy</button></td>
+      <td>Example Output 2 <button type="button" style="float:right; margin-left:0.8em" onclick="copyExample(this, 'ex_out_2', 'Copy', 'Copied!')">Copy</button></td>
+    </tr>
+    <tr bgcolor="white">
+      <td valign="top">
+<pre id="ex_in_2">
+8 directed unweighted
+8
+1 3
+2 1
+4 2
+5 4
+5 6
+6 7
+6 8
+8 7
+4
+5 3
+3 5
+5 8
+6 7
+</pre>
+      </td>
+      <td valign="top">
+<pre id="ex_out_2">
+g->shortestPath(5,3) = 5 4 2 1 3
+g->shortestPath(3,5) = EMPTY
+g->shortestPath(5,8) = 5 6 8
+g->shortestPath(6,7) = 6 7
+</pre>
+      </td>
+    </tr>
+    </table>
+
+<p><b>Explanation of Example Input 2</b></p>
+
+<p>The graph of the example input 2 corresponds to the following figure:</p>
+
+<p><img src="aed069_graph2.png" width="270"></p>
+
+<ul>
+  <li><i>g->shortestPath(5,3) = 5 4 2 1 3</i>, corresponding to path: 5&rarr;4&rarr;2&rarr;1&rarr;3
+  <li><i>g->shortestPath(3,5) = EMPTY</i>, since there is no path from node 3 to node 5
+  <li><i>g->shortestPath(5,8) = 5 6 8</i>, corresponding to path: 5&rarr;6&rarr;8
+  <li><i>g->shortestPath(6,7) = 6 7</i>, corresponding to path: 6&rarr;7
+</ul>
+
+
+<br>
+     
+<hr size="2">
+<center><b>Algorithms and Data Structures (L.EIC011) 2026/2027</b><br>
+  DCC/FCUP & DEI/FEUP - University of Porto
+</center>
+<hr size="2">
+
+</body>
+
+</html>
